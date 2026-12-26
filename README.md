@@ -164,3 +164,7 @@ To be determined based on turntable resolution and miniature size. Default start
 - Camera selection is pending — see camera requirements in the Hardware table above
 - Turntable model is pending selection — must support USB or serial control from Linux
 - Epic mode backdrop and floor panels are operator-swapped — no automation required for background changes
+
+## License
+
+MIT, see `LICENSE`.
