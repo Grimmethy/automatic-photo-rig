@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 cad/partcad/*.json
 cad/partcad/*.bin
+cad/figures/*.bin
+cad/figures/*.json
+!cad/figures/formations.json
+__pycache__/

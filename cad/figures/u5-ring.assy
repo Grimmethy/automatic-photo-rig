@@ -1,0 +1,16 @@
+links:
+  - part: :banner
+    name: m1
+    location: [[55.000, 0.000, 0], [0, 0, 1], -90.000]
+  - part: :rifle
+    name: m2
+    location: [[16.996, 52.308, 0], [0, 0, 1], -18.000]
+  - part: :heavy
+    name: m3
+    location: [[-44.496, 32.328, 0], [0, 0, 1], 54.000]
+  - part: :rifle
+    name: m4
+    location: [[-44.496, -32.328, 0], [0, 0, 1], 126.000]
+  - part: :sword
+    name: m5
+    location: [[16.996, -52.308, 0], [0, 0, 1], 198.000]

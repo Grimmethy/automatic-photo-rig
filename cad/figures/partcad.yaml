@@ -1,0 +1,41 @@
+desc: "Stand-in figurines and formations"
+partcad: ">=0.10.43"
+parts:
+  figure:
+    type: build123d
+    path: figure.py
+    parameters:
+      v: {type: float, default: 0.0}
+  rifle:
+    type: enrich
+    source: :figure
+    with: {v: 0.0}
+  sword:
+    type: enrich
+    source: :figure
+    with: {v: 1.0}
+  heavy:
+    type: enrich
+    source: :figure
+    with: {v: 2.0}
+  banner:
+    type: enrich
+    source: :figure
+    with: {v: 3.0}
+assemblies:
+  u5-lines:
+    type: assy
+  u5-ring:
+    type: assy
+  u10-lines:
+    type: assy
+  u10-ring:
+    type: assy
+  u10-two-rings:
+    type: assy
+  u20-lines:
+    type: assy
+  u20-ring:
+    type: assy
+  u20-two-rings:
+    type: assy

@@ -1,0 +1,61 @@
+links:
+  - part: :banner
+    name: m1
+    location: [[-95.000, 36.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m2
+    location: [[-57.000, 36.000, 0], [0, 0, 1], 0.000]
+  - part: :heavy
+    name: m3
+    location: [[-19.000, 36.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m4
+    location: [[19.000, 36.000, 0], [0, 0, 1], 0.000]
+  - part: :sword
+    name: m5
+    location: [[57.000, 36.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m6
+    location: [[95.000, 36.000, 0], [0, 0, 1], 0.000]
+  - part: :sword
+    name: m7
+    location: [[-114.000, 0.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m8
+    location: [[-76.000, 0.000, 0], [0, 0, 1], 0.000]
+  - part: :heavy
+    name: m9
+    location: [[-38.000, 0.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m10
+    location: [[0.000, 0.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m11
+    location: [[38.000, 0.000, 0], [0, 0, 1], 0.000]
+  - part: :sword
+    name: m12
+    location: [[76.000, 0.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m13
+    location: [[114.000, 0.000, 0], [0, 0, 1], 0.000]
+  - part: :heavy
+    name: m14
+    location: [[-114.000, -36.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m15
+    location: [[-76.000, -36.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m16
+    location: [[-38.000, -36.000, 0], [0, 0, 1], 0.000]
+  - part: :sword
+    name: m17
+    location: [[0.000, -36.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m18
+    location: [[38.000, -36.000, 0], [0, 0, 1], 0.000]
+  - part: :heavy
+    name: m19
+    location: [[76.000, -36.000, 0], [0, 0, 1], 0.000]
+  - part: :rifle
+    name: m20
+    location: [[114.000, -36.000, 0], [0, 0, 1], 0.000]
