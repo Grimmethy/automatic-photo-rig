@@ -18,8 +18,12 @@ for g in [k for k in D.files if k!='size' and k[-2:] not in('_c','_i')]:
 w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.9,.95,1,1); w.node_tree.nodes['Background'].inputs[1].default_value=.06
 cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera=cam; cam.data.sensor_width=36; cam.data.clip_end=500
 r=s.render; r.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=samples; s.cycles.use_denoising=True; r.use_persistent_data=True; r.threads_mode='FIXED'; r.threads=threads; s.view_settings.view_transform='AgX'; r.image_settings.file_format='PNG'
+def raw(name):                                  # RAW=1: also the plain light values, for comparing with light.py
+    if not os.environ.get('RAW'): return
+    im=bpy.data.images.load(f'{out}/{name}.exr'); a=np.empty(len(im.pixels),'f4'); im.pixels.foreach_get(a); np.save(f'{out}/{name}.npy',a.reshape(im.size[1],im.size[0],4)[::-1,:,:3])
+if os.environ.get('RAW'): r.image_settings.file_format='OPEN_EXR'
 for name in names:
     e=math.radians(int(name[1:]) if name!='rig' else 30); piv=Matrix.Translation((0,0,PZ)); R=piv @ Matrix.Rotation(e,4,'Y') @ piv.inverted(); ob['bend'].matrix_world=ob['reach'].matrix_world=R; ob['unit'].matrix_world=Matrix.Rotation(math.radians(20),4,'Z')
     if name=='rig': look=Vector((-4,0,8.5)); a,el=math.radians(230),math.radians(24); eye=look+75*Vector((math.cos(a)*math.cos(el),math.sin(a)*math.cos(el),math.sin(el))); half,W,H=22,1280,860
     else: look=Vector((0,0,PZ)); eye=Vector((-(S-.02)*math.cos(e),0,PZ+(S-.02)*math.sin(e))); half,W,H=20.6,1000,964
-    cam.matrix_world=Matrix.Translation(eye)@(look-eye).to_track_quat('-Z','Y').to_matrix().to_4x4(); cam.data.lens=18/math.tan(math.radians(half)); r.resolution_x,r.resolution_y=W,H; r.filepath=f'{out}/{name}.png'; t=time.time(); bpy.ops.render.render(write_still=True); print(f'LIT {name} {time.time()-t:.1f} s',flush=True)
+    cam.matrix_world=Matrix.Translation(eye)@(look-eye).to_track_quat('-Z','Y').to_matrix().to_4x4(); cam.data.lens=18/math.tan(math.radians(half)); r.resolution_x,r.resolution_y=W,H; r.filepath=f'{out}/{name}'+('.exr' if os.environ.get('RAW') else '.png'); t=time.time(); bpy.ops.render.render(write_still=True); raw(name); print(f'LIT {name} {time.time()-t:.1f} s',flush=True)

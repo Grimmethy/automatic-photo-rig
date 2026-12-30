@@ -44,3 +44,21 @@ A leaning rail lifts the camera and light, a second motor tilts them, and the fo
 A 4K webcam with a 73 degree view (maker's figure, taken as corner to corner: about 65 degrees across). The raw picture sees past the backstop, so the sides are cropped.
 
 Not done: bearings and screws, tray pins, cables, end switches, weights, arm gear, shake and sag test of the arm, inch marks, parts list.
+
+## Light from the ring
+
+![The rig lit by its ring light](ring-light-rig.png)
+
+`cad/light.py` draws what the camera sees with the ring as the main light: 24 small lights round the ring, each with its own shadows, shine on glossy paint, and a little even light. It needs only numpy. Odd-numbered models are glossy, even ones matte.
+
+It was checked against Blender (`cad/blend_light.py`), same scene and same camera:
+
+![Blender on the left, light.py on the right](ring-light-compare.png)
+
+| | camera at 25 degrees | camera at 10 degrees |
+|---|---|---|
+| average brightness against Blender | +1% | +1% |
+| pixels within 10% of Blender | 86% | 81% |
+| pixels within 20% of Blender | 95% | 94% |
+
+The rest is mostly edges, shadow borders, and light that bounces from one surface to another, which `light.py` leaves out. The strength of the real ring light is a guess, so read the pictures for where shadows and reflections fall, not for how bright they are.
