@@ -1,0 +1,166 @@
+# Every part and its candidate products, bomforge format. Prices stay empty until read from a real listing, with the link.
+slots:
+  rack_wall:
+    job: "Stands upright and carries the ledges on both sides."
+    notes: "Made part. Suggested material: plywood or printed in halves. Page: docs/parts/made-rack-wall.md"
+    candidates: []
+  rack_floor:
+    job: "Holds the rack walls at an even spacing and square."
+    notes: "Made part. Suggested material: plywood. Page: docs/parts/made-rack-floor.md"
+    candidates: []
+  tile_ledge:
+    job: "Holds one side of a tile and leaves the middle open for the fork."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-tile-ledge.md"
+    candidates: []
+  tile:
+    job: "The square every miniature stands on. The machine only ever touches the tile."
+    notes: "Made part. Suggested material: plywood, acrylic or printed. Page: docs/parts/made-tile.md"
+    candidates: []
+  track_board:
+    job: "Flat, straight base for the floor track and the belt."
+    notes: "Made part. Suggested material: plywood strip. Page: docs/parts/made-track-board.md"
+    candidates: []
+  end_post:
+    job: "Holds up the top beam at each end."
+    notes: "Made part. Suggested material: aluminium profile, 1 inch. Page: docs/parts/made-end-post.md"
+    candidates: []
+  post_foot:
+    job: "Keeps an end post upright and screws it down."
+    notes: "Made part. Suggested material: aluminium or printed. Page: docs/parts/made-post-foot.md"
+    candidates: []
+  top_beam:
+    job: "Steers the top of the mast. It carries no weight."
+    notes: "Made part. Suggested material: aluminium profile, 1 inch. Page: docs/parts/made-top-beam.md"
+    candidates: []
+  belt_clamp:
+    job: "Holds each end of the travel belt and tightens it."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-belt-clamp.md"
+    candidates: []
+  base_carriage_plate:
+    job: "Rides on the floor track and carries the mast and the travel motor."
+    notes: "Made part. Suggested material: aluminium plate. Page: docs/parts/made-base-carriage-plate.md"
+    candidates: []
+  mast:
+    job: "The upright the lift climbs."
+    notes: "Made part. Suggested material: aluminium profile, 1 x 2 inch. Page: docs/parts/made-mast.md"
+    candidates: []
+  top_guide:
+    job: "Runs along both sides of the top beam and keeps the mast from leaning."
+    notes: "Made part. Suggested material: printed, with small rollers. Page: docs/parts/made-top-guide.md"
+    candidates: []
+  lift_motor_bracket:
+    job: "Holds the lift motor at the top of the mast."
+    notes: "Made part. Suggested material: aluminium or printed. Page: docs/parts/made-lift-motor-bracket.md"
+    candidates: []
+  lift_plate:
+    job: "Moves up and down on the mast and carries the fork."
+    notes: "Made part. Suggested material: aluminium plate. Page: docs/parts/made-lift-plate.md"
+    candidates: []
+  lift_nut_bracket:
+    job: "Joins the lift plate to the nut on the screw."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-lift-nut-bracket.md"
+    candidates: []
+  fork_arm:
+    job: "Shelf under the tile that carries the fork slide."
+    notes: "Made part. Suggested material: aluminium plate. Page: docs/parts/made-fork-arm.md"
+    candidates: []
+  fork_plate:
+    job: "Slides in and out and holds the two prongs."
+    notes: "Made part. Suggested material: aluminium plate. Page: docs/parts/made-fork-plate.md"
+    candidates: []
+  fork_prong:
+    job: "Slides under a tile and lifts it."
+    notes: "Made part. Suggested material: aluminium flat bar, 1/2 x 1/4 inch. Page: docs/parts/made-fork-prong.md"
+    candidates: []
+  fork_motor_bracket:
+    job: "Holds the fork motor beside the fork."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-fork-motor-bracket.md"
+    candidates: []
+  fork_idler_holder:
+    job: "Holds the free pulley at the back end of the fork belt."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-fork-idler-holder.md"
+    candidates: []
+  turntable_base:
+    job: "Fixes the turntable to the counter."
+    notes: "Made part. Suggested material: plywood or printed. Page: docs/parts/made-turntable-base.md"
+    candidates: []
+  turntable_motor_plate:
+    job: "Carries the turntable motor and rests only on the weight sensor."
+    notes: "Made part. Suggested material: aluminium or printed. Page: docs/parts/made-turntable-motor-plate.md"
+    candidates: []
+  turntable_hub:
+    job: "Turns the tile. Narrow enough for the prongs to pass on both sides."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-turntable-hub.md"
+    candidates: []
+  backdrop:
+    job: "Plain background; a decorated one can take its place."
+    notes: "Made part. Suggested material: white board, swappable. Page: docs/parts/made-backdrop.md"
+    candidates: []
+  light_holder:
+    job: "Holds a light and its diffuser."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-light-holder.md"
+    candidates: []
+  camera_post:
+    job: "Stands the camera in front of the turntable."
+    notes: "Made part. Suggested material: aluminium profile, 1 inch. Page: docs/parts/made-camera-post.md"
+    candidates: []
+  camera_bracket:
+    job: "Holds the camera at an adjustable height and distance."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-camera-bracket.md"
+    candidates: []
+  switch_mount:
+    job: "Holds a switch at the start of each movement."
+    notes: "Made part. Suggested material: printed. Page: docs/parts/made-switch-mount.md"
+    candidates: []
+  control_box:
+    job: "Houses the control board and power supply."
+    notes: "Made part. Suggested material: printed or bought box. Page: docs/parts/made-control-box.md"
+    candidates: []
+  motors:
+    job: "Size 17 stepper motors: travel, lift, fork, turntable. The hardest job needs about 0.07 Nm; a common one holds about 0.4 Nm. Drawn 1.34 in (34 mm) long."
+    notes: "Bought part. Page: docs/parts/buy-motors.md"
+    candidates: []
+  rails_and_blocks:
+    job: "12 mm miniature linear rails: 75.6 in (1920 mm, may be joined) for travel, 19.7 in (500 mm) for the lift, 7.9 in (200 mm) for the fork, with 5 long blocks."
+    notes: "Bought part. Page: docs/parts/buy-rails-and-blocks.md"
+    candidates: []
+  belts_and_pulleys:
+    job: "2 mm pitch toothed belt: a fixed one along the floor track, a small loop for the fork."
+    notes: "Bought part. Page: docs/parts/buy-belts-and-pulleys.md"
+    candidates: []
+  lift_screw_and_nut:
+    job: "8 mm screw with 2 mm pitch, 500 mm long, so the fork stays up when the power goes off."
+    notes: "Bought part. Page: docs/parts/buy-lift-screw-and-nut.md"
+    candidates: []
+  weight_sensor:
+    job: "Bar load cell with amplifier. It weighs the piece while it stands on the turntable; range 2 kg or more, because it also carries the motor and tile."
+    notes: "Bought part. Page: docs/parts/buy-weight-sensor.md"
+    candidates: []
+  camera:
+    job: "USB, 10 MP or more, autofocus, sharp at about 10 to 12 inches, controllable from Linux."
+    notes: "Bought part. Page: docs/parts/buy-camera.md"
+    candidates: []
+  lights:
+    job: "Same colour temperature, dimmable, no flicker, with diffusers."
+    notes: "Bought part. Page: docs/parts/buy-lights.md"
+    candidates: []
+  control_board:
+    job: "Drives four stepper motors and reads the switches, like the board of a 3D printer."
+    notes: "Bought part. Page: docs/parts/buy-control-board.md"
+    candidates: []
+  power_supply:
+    job: "24 V, closed case, sized once the motors are chosen."
+    notes: "Bought part. Page: docs/parts/buy-power-supply.md"
+    candidates: []
+  switches_and_sensors:
+    job: "One switch at the start of each of the four movements, and one sensor for a tile on the fork."
+    notes: "Bought part. Page: docs/parts/buy-switches-and-sensors.md"
+    candidates: []
+  cable_chain:
+    job: "Guides the cables along the travel and up the mast."
+    notes: "Bought part. Page: docs/parts/buy-cable-chain.md"
+    candidates: []
+  stop_button:
+    job: "Cuts motor power at once, within reach of the operator."
+    notes: "Bought part. Page: docs/parts/buy-stop-button.md"
+    candidates: []

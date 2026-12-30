@@ -1,0 +1,175 @@
+desc: "Automatic photo rig"
+partcad: ">=0.10.43"
+parts:
+  box:
+    type: build123d
+    path: box.py
+    parameters:
+      w: {type: float, default: 10.0}
+      d: {type: float, default: 10.0}
+      h: {type: float, default: 10.0}
+  cyl:
+    type: build123d
+    path: cyl.py
+    parameters:
+      w: {type: float, default: 10.0}
+      h: {type: float, default: 10.0}
+  rack-wall0:
+    type: enrich
+    source: :box
+    with: {w: 6.350, d: 139.700, h: 565.150}
+  rack-floor:
+    type: enrich
+    source: :box
+    with: {w: 1377.950, d: 139.700, h: 6.350}
+  ledge-l00:
+    type: enrich
+    source: :box
+    with: {w: 19.050, d: 139.700, h: 6.350}
+  tile00:
+    type: enrich
+    source: :box
+    with: {w: 127.000, d: 127.000, h: 6.350}
+  track-board:
+    type: enrich
+    source: :box
+    with: {w: 1925.320, d: 76.200, h: 6.350}
+  floor-track:
+    type: enrich
+    source: :box
+    with: {w: 1920.240, d: 11.989, h: 8.001}
+  drive-belt:
+    type: enrich
+    source: :box
+    with: {w: 1920.240, d: 10.160, h: 1.524}
+  post0:
+    type: enrich
+    source: :box
+    with: {w: 25.400, d: 25.400, h: 603.250}
+  foot0:
+    type: enrich
+    source: :box
+    with: {w: 25.400, d: 127.000, h: 6.350}
+  top-beam:
+    type: enrich
+    source: :box
+    with: {w: 1981.200, d: 25.400, h: 25.400}
+  tt-base:
+    type: enrich
+    source: :box
+    with: {w: 114.300, d: 114.300, h: 6.350}
+  tt-sensor:
+    type: enrich
+    source: :box
+    with: {w: 81.280, d: 12.700, h: 12.700}
+  tt-plate:
+    type: enrich
+    source: :box
+    with: {w: 101.600, d: 101.600, h: 6.350}
+  tt-motor:
+    type: enrich
+    source: :box
+    with: {w: 42.418, d: 42.418, h: 34.036}
+  tt-hub:
+    type: enrich
+    source: :cyl
+    with: {w: 69.850, h: 19.050}
+  backdrop:
+    type: enrich
+    source: :box
+    with: {w: 520.700, d: 2.540, h: 584.200}
+  light-l:
+    type: enrich
+    source: :box
+    with: {w: 12.700, d: 139.700, h: 330.200}
+  light-top:
+    type: enrich
+    source: :box
+    with: {w: 482.600, d: 25.400, h: 25.400}
+  camera:
+    type: enrich
+    source: :box
+    with: {w: 101.600, d: 50.800, h: 76.200}
+  camera-arm:
+    type: enrich
+    source: :box
+    with: {w: 25.400, d: 38.100, h: 25.400}
+  camera-post:
+    type: enrich
+    source: :box
+    with: {w: 25.400, d: 25.400, h: 228.600}
+  base-plate:
+    type: enrich
+    source: :box
+    with: {w: 127.000, d: 76.200, h: 6.350}
+  base-block0:
+    type: enrich
+    source: :box
+    with: {w: 45.466, d: 26.924, h: 4.496}
+  mast:
+    type: enrich
+    source: :box
+    with: {w: 25.400, d: 50.800, h: 568.960}
+  mast-rail:
+    type: enrich
+    source: :box
+    with: {w: 8.001, d: 11.989, h: 500.126}
+  top-guide-a:
+    type: enrich
+    source: :box
+    with: {w: 38.100, d: 11.430, h: 35.560}
+  lift-bracket:
+    type: enrich
+    source: :box
+    with: {w: 42.418, d: 45.720, h: 5.080}
+  lift-screw:
+    type: enrich
+    source: :cyl
+    with: {w: 8.001, h: 500.380}
+  lift-plate:
+    type: enrich
+    source: :box
+    with: {w: 6.350, d: 63.500, h: 114.300}
+  lift-block0:
+    type: enrich
+    source: :box
+    with: {w: 4.496, d: 26.924, h: 45.466}
+  nut-bracket:
+    type: enrich
+    source: :box
+    with: {w: 48.260, d: 5.842, h: 15.240}
+  fork-arm:
+    type: enrich
+    source: :box
+    with: {w: 92.405, d: 203.200, h: 6.350}
+  fork-rail:
+    type: enrich
+    source: :box
+    with: {w: 11.989, d: 199.898, h: 8.001}
+  fork-motor-bracket:
+    type: enrich
+    source: :box
+    with: {w: 7.620, d: 50.800, h: 34.290}
+  fork-motor:
+    type: enrich
+    source: :box
+    with: {w: 30.480, d: 42.418, h: 34.036}
+  fork-plate:
+    type: enrich
+    source: :box
+    with: {w: 106.680, d: 48.260, h: 6.350}
+  fork-block:
+    type: enrich
+    source: :box
+    with: {w: 26.924, d: 45.466, h: 4.496}
+  prong-l:
+    type: enrich
+    source: :box
+    with: {w: 12.700, d: 139.700, h: 6.350}
+  piece:
+    type: enrich
+    source: :cyl
+    with: {w: 50.800, h: 101.600}
+assemblies:
+  rig:
+    type: assy

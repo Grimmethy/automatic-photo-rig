@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+cad/partcad/*.json
+cad/partcad/*.bin

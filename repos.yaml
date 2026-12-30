@@ -1,0 +1,6 @@
+# Repos this machine uses. Every repo except this one is generic and reusable.
+master: automatic-photo-rig
+shared_tools:
+  bomforge: "Bill-of-materials tooling and format, shared by all hardware projects"
+  cadforge: "3D modelling, collision report and export for printing"
+code: {}   # control software: not started

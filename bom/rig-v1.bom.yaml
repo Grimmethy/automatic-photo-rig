@@ -1,0 +1,46 @@
+# Bill of materials, bomforge format. Nothing is chosen yet.
+project: automatic-photo-rig
+version: v1
+units_to_build: 1
+lines:
+  - {slot: rack_wall, qty: 10, choice: null, status: open}
+  - {slot: rack_floor, qty: 1, choice: null, status: open}
+  - {slot: tile_ledge, qty: 54, choice: null, status: open}
+  - {slot: tile, qty: 27, choice: null, status: open}
+  - {slot: track_board, qty: 1, choice: null, status: open}
+  - {slot: end_post, qty: 2, choice: null, status: open}
+  - {slot: post_foot, qty: 2, choice: null, status: open}
+  - {slot: top_beam, qty: 1, choice: null, status: open}
+  - {slot: belt_clamp, qty: 2, choice: null, status: open}
+  - {slot: base_carriage_plate, qty: 1, choice: null, status: open}
+  - {slot: mast, qty: 1, choice: null, status: open}
+  - {slot: top_guide, qty: 2, choice: null, status: open}
+  - {slot: lift_motor_bracket, qty: 1, choice: null, status: open}
+  - {slot: lift_plate, qty: 1, choice: null, status: open}
+  - {slot: lift_nut_bracket, qty: 1, choice: null, status: open}
+  - {slot: fork_arm, qty: 1, choice: null, status: open}
+  - {slot: fork_plate, qty: 1, choice: null, status: open}
+  - {slot: fork_prong, qty: 2, choice: null, status: open}
+  - {slot: fork_motor_bracket, qty: 1, choice: null, status: open}
+  - {slot: fork_idler_holder, qty: 1, choice: null, status: open}
+  - {slot: turntable_base, qty: 1, choice: null, status: open}
+  - {slot: turntable_motor_plate, qty: 1, choice: null, status: open}
+  - {slot: turntable_hub, qty: 1, choice: null, status: open}
+  - {slot: backdrop, qty: 1, choice: null, status: open}
+  - {slot: light_holder, qty: 3, choice: null, status: open}
+  - {slot: camera_post, qty: 1, choice: null, status: open}
+  - {slot: camera_bracket, qty: 1, choice: null, status: open}
+  - {slot: switch_mount, qty: 4, choice: null, status: open}
+  - {slot: control_box, qty: 1, choice: null, status: open}
+  - {slot: motors, qty: 4, choice: null, status: open}
+  - {slot: rails_and_blocks, qty: 3, choice: null, status: open}
+  - {slot: belts_and_pulleys, qty: 2, choice: null, status: open}
+  - {slot: lift_screw_and_nut, qty: 1, choice: null, status: open}
+  - {slot: weight_sensor, qty: 1, choice: null, status: open}
+  - {slot: camera, qty: 1, choice: null, status: open}
+  - {slot: lights, qty: 3, choice: null, status: open}
+  - {slot: control_board, qty: 1, choice: null, status: open}
+  - {slot: power_supply, qty: 1, choice: null, status: open}
+  - {slot: switches_and_sensors, qty: 5, choice: null, status: open}
+  - {slot: cable_chain, qty: 1, choice: null, status: open}
+  - {slot: stop_button, qty: 1, choice: null, status: open}
