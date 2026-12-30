@@ -58,7 +58,7 @@ def shot(Tr,Co,eye,look,half,W,H,out):
     A=A.reshape(H,W,3); z=z.reshape(H,W)
     for _ in range(2):
         zn=np.stack([np.roll(z,(a,b),(0,1)) for a in(-1,0,1) for b in(-1,0,1) if a or b]); An=np.stack([np.roll(A,(a,b),(0,1)) for a in(-1,0,1) for b in(-1,0,1) if a or b]); near=np.sort(zn,0)[4]; h=z>near+.6; k=np.abs(zn-near).argmin(0); A[h]=np.take_along_axis(An,k[None,...,None],0)[0][h]; z[h]=near[h]
-    im=Image.fromarray(np.clip(A,0,255).astype(np.uint8)); im.save(out); return im,np.isinf(z).mean()
+    im=Image.fromarray(np.clip(A,0,255).astype(np.uint8)); im.save(out) if out else None; return im,np.isinf(z).mean()
 def camera(el,s): e=math.radians(el); return np.array([-s*math.cos(e),0,m.PZ+s*math.sin(e)])
 if __name__=='__main__':
     a=sys.argv[1]
