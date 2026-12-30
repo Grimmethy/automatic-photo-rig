@@ -7,6 +7,7 @@ def bbox(p):
     if k=='cyl': return np.array([a[0]-a[3],a[1]-a[3],a[2],a[0]+a[3],a[1]+a[3],a[2]+a[4]])
     if k=='cylY': return np.array([a[0]-a[3],a[2],a[1]-a[3],a[0]+a[3],a[2]+a[4],a[1]+a[3]])
     if k=='ringX': return np.array([a[0],a[1]-a[4],a[2]-a[4],a[0]+a[3],a[1]+a[4],a[2]+a[4]])
+    if k=='box45': o,s=(a[4]/2+a[6]-.15,1.7) if a[6] else (0,0); q=math.sqrt(.5); h=(a[4]+a[5])/2*q; y,z=a[1]+(o+s)*q,a[2]+(s-o)*q; return np.array([a[0],y-h,z-h,a[0]+a[3],y+h,z+h])
     if k in('lean','stay'):
         t=math.radians(m.LEAN) if k=='lean' else math.atan2(a[1]-a[3],a[0]-a[2]); cx,cz,L,h,y,d=a if k=='lean' else ((a[0]+a[2])/2,(a[1]+a[3])/2,math.hypot(a[0]-a[2],a[1]-a[3]),a[4],a[5],a[6]); X,Z=(L*abs(math.cos(t))+h*abs(math.sin(t)))/2,(L*abs(math.sin(t))+h*abs(math.cos(t)))/2; return np.array([cx-X,y,cz-Z,cx+X,y+d,cz+Z])
     x,y,z,w,d,h=a[:6]; return np.array([x,y,z,x+w,y+d,z+h])
@@ -20,6 +21,7 @@ def load(g):                                   # CAD faces of a group, each give
     return {n:np.concatenate(v) for n,v in out.items()},stray,bad
 def lift(q,e,s): q=q.copy(); c,n=math.cos(e),math.sin(e); x,z=q[:,0],q[:,2]-m.PZ; return np.c_[x*c+z*n,q[:,1],-x*n+z*c+m.PZ]
 def pose(g,q,t,dx=0):                          # t 0 low to 1 high; dx: foot pushed towards the table
+    if m.PLAN==m.PLANS['bend']: e=math.radians(5+t*40); return (lift(q,e,m.S) if g=='bend' else q),e,m.S      # t 2.125 is straight up
     x,z=m.T0[0]+dx+t*m.TRAVEL*m.UX,m.T0[1]+t*m.TRAVEL*m.UZ; e=math.atan2(z-m.PZ,-x); d=math.hypot(x,z-m.PZ)-m.BACK
     if g=='head': q=lift(q+[m.S-d,0,0],e,d)
     if g=='car': q=q+[t*m.TRAVEL*m.UX+dx,0,t*m.TRAVEL*m.UZ]
@@ -62,11 +64,24 @@ def shot(Tr,Co,eye,look,half,W,H,out):
 def camera(el,s): e=math.radians(el); return np.array([-s*math.cos(e),0,m.PZ+s*math.sin(e)])
 if __name__=='__main__':
     a=sys.argv[1]
+    if a=='bend':                              # bent arm: parts against CAD, then every 5 degrees from 5 to 90 against the still parts
+        G={g:load(g) for g in m.PLAN}; rng=np.random.default_rng(1); vox=lambda q:set(map(tuple,np.floor(q/.1).astype(int)))
+        for g,(p,st,bad) in G.items(): print(g,len(p),'parts from CAD, stray faces',st,'wrong',bad)
+        B=[(p[1],bbox(p)) for p in m.P if p[0] in('base','swing')]; print('overlapping boxes',[(x[0],y[0]) for i,x in enumerate(B) for y in B[:i] if (np.minimum(x[1][3:],y[1][3:])-np.maximum(x[1][:3],y[1][:3])>1e-3).all() and {x[0],y[0]}!={'deck front left','hub'}])
+        still={m.P[k][1]:vox(T.cloud(t,40000,rng)[0]) for g in('base','swing') for k,t in G[g][0].items()}; K=T.kinds(); u=np.concatenate([((K[k]@R.T+o)/25.4+[0,0,m.TOP]).reshape(-1,3) for k,o,R in T.setup('u20-two-rings-wide')]); r=np.hypot(u[:,0],u[:,1]).max(); print('models reach %.1f in from the middle'%r)
+        C={m.P[k][1]:T.cloud(t,40000,rng)[0] for k,t in G['bend'][0].items()}; bad={}
+        for el in range(5,91,5):
+            t=(el-5)/40; Q={n:pose('bend',q,t)[0] for n,q in C.items()}; A=np.concatenate(list(Q.values())); near=np.hypot(A[:,0],A[:,1])[A[:,2]<m.TOP+3.5]
+            for n,q in Q.items():
+                for k,w in still.items():
+                    if (n,k)!=('bent arm hub','arm gearbox') and len(vox(q)&w)>2: bad.setdefault((n,k),[]).append(el)
+            print(f'{el} deg: from {A[:,2].min():.1f} to {A[:,2].max():.1f} in high, sticks out to x {A[:,0].min():.1f}, whole machine {13-0.45-min(-9,A[:,0].min()):.1f} in long, nearest low part {near.min() if len(near) else 99:.1f} in from the middle')
+        print('touches',bad)
     if a=='check':
         G={g:load(g) for g in m.PLAN}; rng=np.random.default_rng(1); vox=lambda q:set(map(tuple,np.floor(q/.1).astype(int)))
         for g,(p,st,bad) in G.items(): print(g,len(p),'parts from CAD, stray faces',st,'wrong',bad)
         B=[(p[1],bbox(p)) for p in m.P if p[0]=='base']; print('overlapping boxes',[(x[0],y[0]) for i,x in enumerate(B) for y in B[:i] if (np.minimum(x[1][3:],y[1][3:])-np.maximum(x[1][:3],y[1][:3])>1e-3).all() and {x[0],y[0]}!={'deck front left','hub'}])
-        C={g:{m.P[k][1]:T.cloud(t,40000,rng)[0] for k,t in p.items()} for g,(p,_,_) in G.items()}; base={n:vox(q) for n,q in C['base'].items()}; meant={('carriage','lift rail'),('tilt arm','tilt motor'),('rail foot','track a'),('rail foot','track b')}; bad={}
+        C={g:{m.P[k][1]:T.cloud(t,40000,rng)[0] for k,t in p.items()} for g,(p,_,_) in G.items()}; base={n:vox(q) for g in('base','tracks') for n,q in C[g].items()}; meant={('carriage','lift rail'),('tilt arm','tilt motor'),('rail foot','track a'),('rail foot','track b')}; bad={}
         for dx in([float(v) for v in sys.argv[2:]] or (0,3,6)):
             for t in np.linspace(0,1,9):
                 V={g:{n:vox(pose(g,q,t,dx)[0]) for n,q in C[g].items()} for g in('rail','car','head')}; q,e,d=pose('head',np.concatenate(list(C['head'].values())),t,dx)
@@ -79,3 +94,4 @@ if __name__=='__main__':
         print('touches',bad); print('length %.1f in, still parts up to %.1f in high'%(max(bbox(p)[3] for p in m.P if p[0]=='base')-m.FX,max(bbox(p)[5] for p in m.P if p[0] in('base','rail'))))
     if a=='eye': t=float(sys.argv[3]); _,e,d=pose('head',np.zeros((1,3)),t); im,h=shot(*scene(t),camera(math.degrees(e),d-.05),np.array([0,0,m.PZ]),20.6,960,926,sys.argv[2]); print('%.0f deg, empty picture %.1f%%'%(math.degrees(e),100*h))
     if a=='pic': shot(*scene(.6),np.array([-44.,-52,40]),np.array([-4.5,0,9.5]),21,1300,1000,sys.argv[2])
+    if a=='view': shot(*scene(float(sys.argv[3])),np.array([-44.,-52,40]),np.array([-3.5,0,9.5]),20,int(sys.argv[4]),int(sys.argv[5]),sys.argv[2])

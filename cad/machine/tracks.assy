@@ -1,0 +1,10 @@
+links:
+  - part: :base-extension
+    name: base-extension
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :track-a
+    name: track-a
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :track-b
+    name: track-b
+    location: [[0, 0, 0], [0, 0, 1], 0]

@@ -1,0 +1,25 @@
+links:
+  - part: :bent-arm-hub
+    name: bent-arm-hub
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :bent-arm-beam
+    name: bent-arm-beam
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :bent-arm-corner
+    name: bent-arm-corner
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :bent-arm-camera-bar
+    name: bent-arm-camera-bar
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :low-camera
+    name: low-camera
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :turned-ring-light
+    name: turned-ring-light
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :turned-ring-control-box
+    name: turned-ring-control-box
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :ring-lug
+    name: ring-lug
+    location: [[0, 0, 0], [0, 0, 1], 0]
