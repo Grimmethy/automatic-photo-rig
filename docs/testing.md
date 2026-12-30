@@ -43,3 +43,5 @@ Four stand-in figurines (rifle, sword and shield, heavy gun, banner) on 32 mm ba
 | 20, ring | 13.1 in | 10% | 41% | 65% | 79% | 93% | 98% |
 
 A tall banner or shield still hides a neighbour in single views (5 in a ring at 35 deg: 46% in the worst view), so the worst views are skipped, not the angle changed. The lens angle (38 deg across) is assumed. To run: export `u5-ring` in `cad/figures` with PartCAD, then `python cad/formation_test.py run u5-ring u10-ring`.
+
+Twenty in two rings with room between them (7 inside, 13 outside, 13.5 in): 89% at 35 deg, 99% at 45. `cad/carousel.py` renders a turning preview of any formation.
