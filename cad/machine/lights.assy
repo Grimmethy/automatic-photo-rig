@@ -1,0 +1,13 @@
+links:
+  - part: :light-arm-a
+    name: light-arm-a
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :light-arm-b
+    name: light-arm-b
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :light-front
+    name: light-front
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :light-back
+    name: light-back
+    location: [[0, 0, 0], [0, 0, 1], 0]

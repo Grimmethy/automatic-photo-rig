@@ -4,6 +4,16 @@ v = 0.0                                        # changes with the sizes, so an o
 TOP = 3.55; PZ = TOP + .8                      # tray surface; pivot = middle height of a model
 S = 26.0                                       # camera distance for twenty models (slides in to 12 for five)
 W = 11.5                                       # half of the 23 in counter depth
+import math
+BACK = 2.6; RING = 12.0                        # tilt axis behind the lens; ring light across
+def tip(e, d=29.1): e = math.radians(e); return -d*math.cos(e), PZ + d*math.sin(e)
+T0, T1 = tip(6.5), tip(37)                       # the tilt axis runs on a straight line between these two
+TRAVEL = math.dist(T0, T1); UX, UZ = (T1[0]-T0[0])/TRAVEL, (T1[1]-T0[1])/TRAVEL; LEAN = math.degrees(math.atan2(UZ, UX))
+def on(u, n, t=T0): return t[0]+u*UX-n*UZ, t[1]+u*UZ+n*UX      # u up the rail, n away from the models
+def lean(u0, u1, n0, n1, y, d): return ('lean', *on((u0+u1)/2, (n0+n1)/2), u1-u0, n1-n0, y, d)
+LOW = -(T0[1]+2.5*UX-1.15)/UZ                  # where the rail meets its foot
+BX, BZ = on(LOW+10, 2.9)
+PLAN = ('base', 'rail', 'car', 'head')         # the plan in use; ('base','swing','lights','arm','slide') was the first one
 P = [ # group, name, colour, shape...
  ('base','base board','#8a6f4d','box',-9,-W,0,23.6,2*W,.5),
  ('base','bearing post','#9aa3ad','cyl',0,0,.5,1.9,1.55), ('base','big pulley','#333333','cyl',0,0,2.05,3,.4), ('base','hub','#9aa3ad','cyl',0,0,2.45,1.3,.4),
@@ -13,14 +23,18 @@ P = [ # group, name, colour, shape...
  ('base','deck front left','#6b5f4e','ring',-8.5,-9,2.5,10.5,17.1,.25), ('base','deck back','#6b5f4e','box',2,-W,2.5,11.2,2*W,.25),
  ('base','skirt person side','#8a6f4d','box',-8.5,-9,.5,10.5,.5,2), ('base','skirt camera side','#8a6f4d','box',-9,-9,.5,.5,17.1,2.25), ('base','skirt back a','#8a6f4d','box',2.5,-W,.5,10.7,.5,2), ('base','skirt back b','#8a6f4d','box',2.5,W-.5,.5,10.7,.5,2),
  ('base','art panel','art','box',13.2,-W,.5,.25,2*W,24), ('base','upright a','#9aa3ad','box',13.45,-W,.5,.8,.8,24), ('base','upright b','#9aa3ad','box',13.45,W-.8,.5,.8,.8,24), ('base','top rail','#9aa3ad','box',13.45,-W+.8,23.7,.8,2*W-1.6,.8),
- ('base','light arm a','#9aa3ad','box',-4,-6.4,24.5,18.25,.8,.8), ('base','light arm b','#9aa3ad','box',-4,W-.8,24.5,18.25,.8,.8), ('base','light front','#fff3b0','box',-4,-6.4,23.9,1.2,17.9,.6), ('base','light back','#fff3b0','box',5,-6.4,23.9,1.2,17.9,.6),
+ ('lights','light arm a','#9aa3ad','box',-4,-6.4,24.5,18.25,.8,.8), ('lights','light arm b','#9aa3ad','box',-4,W-.8,24.5,18.25,.8,.8), ('lights','light front','#fff3b0','box',-4,-6.4,23.9,1.2,17.9,.6), ('lights','light back','#fff3b0','box',5,-6.4,23.9,1.2,17.9,.6),
  ('base','ruin wall tall','#8d8f94','arch',11.6,-10.5,2.75,.9,8.6,12.5,2), ('base','ruin wall low','#7f8288','arch',11.6,2.2,2.75,.9,8.2,8.2,2),
  ('base','pillar foot','#a3a5aa','box',9,-9.6,2.75,1.8,1.8,.6), ('base','pillar','#a3a5aa','cyl',9.9,-8.7,3.35,.65,8.4), ('base','pillar head','#a3a5aa','box',9.05,-9.55,11.75,1.7,1.7,.5),
  ('base','broken pillar foot','#a3a5aa','box',8.9,7.6,2.75,1.8,1.8,.6), ('base','broken pillar','#a3a5aa','cyl',9.8,8.5,3.35,.65,2.6),
  ('base','rubble a','#77797e','box',9.6,-4,2.75,1.3,1.6,.7), ('base','rubble b','#8d8f94','box',9.3,1.2,2.75,1,1.2,.5), ('base','rubble c','#77797e','box',10,4.4,2.75,1.2,1,.9), ('base','rubble d','#8d8f94','box',9.7,-6.6,2.75,.8,1.2,.4),
- ('base','arm bracket','#9aa3ad','box',1.3,9.5,.5,.5,2,4.85), ('base','arm gearbox','#444a52','box',-1,9.5,PZ-1,2.3,2,2), ('base','arm motor','#222222','box',-1.2,9.26,PZ-3.4,2.24,2.24,2.2),
+ ('swing','arm bracket','#9aa3ad','box',1.3,9.5,.5,.5,2,4.85), ('swing','arm gearbox','#444a52','box',-1,9.5,PZ-1,2.3,2,2), ('swing','arm motor','#222222','box',-1.2,9.26,PZ-3.4,2.24,2.24,2.2),
  ('arm','arm hub','#f0a020','cylY',0,PZ,9.1,1,.4), ('arm','arm beam','#f2b84b','box',-S-2.9,8.3,PZ-.8,S+3.9,.8,1.6),
  ('slide','slide clamp','#d9822b','box',-S-2.8,7.9,PZ-.9,2,.4,1.8), ('slide','cross bar','#f2b84b','box',-S-2.2,-.8,PZ-.4,.8,8.7,.8), ('slide','camera','#1c1c1c','box',-S-1.4,-1.85,PZ-.6,1.4,3.7,1.2),
+ ('base','track a','#9aa3ad','box',-37,2.6,0,27.9,.8,.4), ('base','track b','#9aa3ad','box',-37,-3.4,0,27.9,.8,.4), ('rail','rail foot','#8a6f4d','box',-37,-3.8,.4,9.5,7.6,.4),
+ ('rail','lift rail','#9aa3ad',*lean(LOW,TRAVEL-.2,2.1,2.9,-.8,1.6)), ('rail','rail brace','#9aa3ad','stay',BX,BZ-.6,-36.3,.8,.7,-.4,.8), ('rail','lift motor','#222222',*lean(-6.2,-4.4,.3,1.96,-.83,1.66)),
+ ('car','carriage','#d9822b',*lean(-3.4,-.6,1.5,2.05,-1.7,3.4)), ('car','ear a','#d9822b',*lean(-1.4,.45,-.3,1.5,1.3,.3)), ('car','ear b','#d9822b',*lean(-1.4,.45,-.3,1.5,-1.6,.3)), ('car','tilt motor','#222222',*lean(-.75,.75,-.75,.75,1.6,1.5)),
+ ('head','ring light','#fff6d0','ringX',-S-.9,0,PZ,.9,RING/2,RING/2-1.3), ('head','cam','#1c1c1c','box',-S-1.4,-1.85,PZ-.6,1.4,3.7,1.2), ('head','ring control box','#1f2430','box',-S-1.2,-8.9,PZ-1.6,1.2,2.85,3.2), ('head','ring screw plate','#f2b84b','box',-S-1.9,-9.2,PZ-.6,1.9,.3,1.2), ('head','ring arm','#f2b84b','box',-S-1.9,-8.9,PZ-.4,.5,8.9,.8), ('head','tilt block','#f2b84b','box',-S-3.1,-1.2,PZ-.5,1.7,2.4,1),
 ]
 def build(p):
     from build123d import Box, Cylinder, Pos, Rot
@@ -29,6 +43,9 @@ def build(p):
     if k == 'box': r = b(*a)
     elif k == 'cyl': r = Pos(a[0], a[1], a[2]+a[4]/2) * Cylinder(a[3], a[4])
     elif k == 'cylY': r = Pos(a[0], a[2]+a[4]/2, a[1]) * Rot(90, 0, 0) * Cylinder(a[3], a[4])
+    elif k == 'ringX': r = Pos(a[0]+a[3]/2, a[1], a[2]) * Rot(0, 90, 0) * (Cylinder(a[4], a[3]) - Cylinder(a[5], a[3]*2))
+    elif k == 'lean': r = Pos(a[0], a[4]+a[5]/2, a[1]) * Rot(0, -LEAN, 0) * Box(a[2], a[5], a[3])
+    elif k == 'stay': r = Pos((a[0]+a[2])/2, a[5]+a[6]/2, (a[1]+a[3])/2) * Rot(0, -math.degrees(math.atan2(a[1]-a[3], a[0]-a[2])), 0) * Box(math.hypot(a[0]-a[2], a[1]-a[3]), a[6], a[4])
     elif k == 'ring': r = b(*a) - Pos(0, 0, a[2]) * Cylinder(1.6*25.4, 50)
     else:                                      # ruined wall with pointed windows and a broken top
         x,y,z,w,d,h = a[:6]; n = p[10]; r = b(x,y,z,w,d,h)

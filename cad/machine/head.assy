@@ -1,0 +1,19 @@
+links:
+  - part: :ring-light
+    name: ring-light
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :cam
+    name: cam
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :ring-control-box
+    name: ring-control-box
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :ring-screw-plate
+    name: ring-screw-plate
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :ring-arm
+    name: ring-arm
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :tilt-block
+    name: tilt-block
+    location: [[0, 0, 0], [0, 0, 1], 0]

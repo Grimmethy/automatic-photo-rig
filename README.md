@@ -15,7 +15,7 @@ This is the master repo: requirements, decisions, the options list, the bill of 
 | `docs/requirements.md` | What the machine must do |
 | `docs/decisions.md` | Settled and open decisions, with dates |
 | `docs/architecture.md` | How the machine works, with the numbers behind it |
-| `docs/machine.md` | The main design: turntable, camera arm, decorated backstop |
+| `docs/machine.md` | The main design: turntable, camera rail with ring light, decorated backstop |
 | `docs/testing.md` | Tests done in the computer before anything is built, shake test included |
 | `docs/plan-2026-06.md` | The first plan, a turntable with fixed camera and lights, kept in full |
 | `options/options.yaml` | Every part and the candidate products for it |

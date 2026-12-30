@@ -1,0 +1,10 @@
+links:
+  - part: :arm-bracket
+    name: arm-bracket
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :arm-gearbox
+    name: arm-gearbox
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :arm-motor
+    name: arm-motor
+    location: [[0, 0, 0], [0, 0, 1], 0]

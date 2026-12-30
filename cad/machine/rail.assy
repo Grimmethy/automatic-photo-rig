@@ -1,0 +1,13 @@
+links:
+  - part: :rail-foot
+    name: rail-foot
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :lift-rail
+    name: lift-rail
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :rail-brace
+    name: rail-brace
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :lift-motor
+    name: lift-motor
+    location: [[0, 0, 0], [0, 0, 1], 0]

@@ -6,6 +6,9 @@ def bbox(p):
     k,a=p[3],p[4:]
     if k=='cyl': return np.array([a[0]-a[3],a[1]-a[3],a[2],a[0]+a[3],a[1]+a[3],a[2]+a[4]])
     if k=='cylY': return np.array([a[0]-a[3],a[2],a[1]-a[3],a[0]+a[3],a[2]+a[4],a[1]+a[3]])
+    if k=='ringX': return np.array([a[0],a[1]-a[4],a[2]-a[4],a[0]+a[3],a[1]+a[4],a[2]+a[4]])
+    if k in('lean','stay'):
+        t=math.radians(m.LEAN) if k=='lean' else math.atan2(a[1]-a[3],a[0]-a[2]); cx,cz,L,h,y,d=a if k=='lean' else ((a[0]+a[2])/2,(a[1]+a[3])/2,math.hypot(a[0]-a[2],a[1]-a[3]),a[4],a[5],a[6]); X,Z=(L*abs(math.cos(t))+h*abs(math.sin(t)))/2,(L*abs(math.sin(t))+h*abs(math.cos(t)))/2; return np.array([cx-X,y,cz-Z,cx+X,y+d,cz+Z])
     x,y,z,w,d,h=a[:6]; return np.array([x,y,z,x+w,y+d,z+h])
 def load(g):                                   # CAD faces of a group, each given to the smallest part that holds it
     old=T.HERE; T.HERE=Path(__file__).parent/'machine'; f=[t/25.4 for t in T.tris(g)]; T.HERE=old; B=[(n,bbox(p)) for n,p in enumerate(m.P) if p[0]==g]; out={}; stray=0
@@ -16,6 +19,12 @@ def load(g):                                   # CAD faces of a group, each give
     bad=[m.P[n][1] for n,b in B if n not in out or not(np.allclose(np.concatenate(out[n]).min((0,1)),b[:3],atol=.03) and np.allclose(np.concatenate(out[n]).max((0,1)),b[3:],atol=.03))]
     return {n:np.concatenate(v) for n,v in out.items()},stray,bad
 def lift(q,e,s): q=q.copy(); c,n=math.cos(e),math.sin(e); x,z=q[:,0],q[:,2]-m.PZ; return np.c_[x*c+z*n,q[:,1],-x*n+z*c+m.PZ]
+def pose(g,q,t,dx=0):                          # t 0 low to 1 high; dx: foot pushed towards the table
+    x,z=m.T0[0]+dx+t*m.TRAVEL*m.UX,m.T0[1]+t*m.TRAVEL*m.UZ; e=math.atan2(z-m.PZ,-x); d=math.hypot(x,z-m.PZ)-m.BACK
+    if g=='head': q=lift(q+[m.S-d,0,0],e,d)
+    if g=='car': q=q+[t*m.TRAVEL*m.UX+dx,0,t*m.TRAVEL*m.UZ]
+    if g=='rail': q=q+[dx,0,0]
+    return q,e,d
 def dirn(q,e): c,n=math.cos(e),math.sin(e); return np.c_[q[:,0]*c+q[:,2]*n,q[:,1],-q[:,0]*n+q[:,2]*c]
 def art(p):                                    # placeholder picture for the backstop: dusk, moon, spires
     y,z=p[:,1],p[:,2]; t=np.clip((z-2.75)/21,0,1)[:,None]; c=np.array([226,140,92])*(1-t)**1.5+np.array([44,52,96])*(1-(1-t)**1.5); c[np.hypot(y-4.5,z-19)<1.7]=(244,236,208)
@@ -26,14 +35,11 @@ def split(t,c,L=1.5):                          # cut big triangles, so each piec
     while len(t):
         e=np.linalg.norm(t-np.roll(t,-1,1),axis=2); k=e.argmax(1); big=e.max(1)>L; done.append(t[~big]); dc.append(c[~big]); t,k,c=t[big],k[big],c[big]; r=np.arange(len(t)); A,B,C=t[r,k],t[r,(k+1)%3],t[r,(k+2)%3]; M=(A+B)/2; t=np.concatenate([np.stack([A,M,C],1),np.stack([M,B,C],1)]); c=np.concatenate([c,c])
     return np.concatenate(done),np.concatenate(dc)
-def scene(el,s=m.S,unit='u20-two-rings-wide',turn=20):
-    Ts=[];Cs=[]; e=math.radians(el)
-    for g in('base','arm','slide'):
-        for k,t in load(g)[0].items():
-            c=m.P[k][2]; col=(-1,-1,-1) if c=='art' else [int(c[j:j+2],16) for j in(1,3,5)]; t,cc=split(t,np.tile(np.array(col,float),(len(t),1)))
-            if g=='slide': t=t+[m.S-s,0,0]
-            if g!='base': t=lift(t.reshape(-1,3),e,s).reshape(-1,3,3)
-            Ts.append(t); Cs.append(cc)
+def scene(t,unit='u20-two-rings-wide',turn=20):
+    Ts=[];Cs=[]
+    for g in m.PLAN:
+        for k,q in load(g)[0].items():
+            c=m.P[k][2]; col=(-1,-1,-1) if c=='art' else [int(c[j:j+2],16) for j in(1,3,5)]; q,cc=split(q,np.tile(np.array(col,float),(len(q),1))); Ts.append(pose(g,q.reshape(-1,3),t)[0].reshape(-1,3,3)); Cs.append(cc)
     if unit:
         K=T.kinds(); R0=T.rot(turn)
         for j,(k,o,R) in enumerate(T.setup(unit)): t=((K[k]@R.T+o)@R0.T)/25.4+[0,0,m.TOP]; Ts.append(t); Cs.append(np.tile(PAL[j%7],(len(t),1)))
@@ -57,18 +63,19 @@ def camera(el,s): e=math.radians(el); return np.array([-s*math.cos(e),0,m.PZ+s*m
 if __name__=='__main__':
     a=sys.argv[1]
     if a=='check':
-        G={g:load(g) for g in('base','arm','slide')}
+        G={g:load(g) for g in m.PLAN}; rng=np.random.default_rng(1); vox=lambda q:set(map(tuple,np.floor(q/.1).astype(int)))
         for g,(p,st,bad) in G.items(): print(g,len(p),'parts from CAD, stray faces',st,'wrong',bad)
-        B=[(p[1],bbox(p)) for p in m.P]; hit=[(x[0],y[0]) for i,x in enumerate(B) for y in B[:i] if (np.minimum(x[1][3:],y[1][3:])-np.maximum(x[1][:3],y[1][:3])>1e-3).all() and {x[0],y[0]}!={'deck front left','hub'}]; print('overlapping boxes',hit)
-        rng=np.random.default_rng(1); vox=lambda q:set(map(tuple,np.floor(q/.12).astype(int)))
-        st={m.P[k][1]:T.cloud(t,60000,rng)[0] for k,t in G['base'][0].items()}; mv=[(m.P[k][1],g,T.cloud(t,40000,rng)[0]) for g in('arm','slide') for k,t in G[g][0].items()]; V={n:vox(q) for n,q in st.items()}; bad=set(); top=0
-        for el in range(0,46,5):
-            for s in(12,19,m.S):
-                for n,g,q in mv:
-                    q=lift(q+([m.S-s,0,0] if g=='slide' else [0,0,0]),math.radians(el),s); top=max(top,q[:,2].max()); v=vox(q)
-                    for k,u in V.items():
-                        if (n,k)!=('arm hub','arm gearbox') and len(v&u)>2: bad.add((n,k,el,s))
-        print('arm touches',sorted({(a,b) for a,b,_,_ in bad}),'(11 heights, 3 camera distances)'); print('highest point %.1f in'%max(top,max(b[5] for _,b in B)))
-        load=.5*9.81*(m.S+1)*.0254+.29*9.81*.36+.3*9.81*m.S*.0254; print('arm motor %.1f Nm at the pivot, %.2f Nm at the motor with a 50 to 1 worm gear (40%% efficient)'%(load,load/50/.4))
-    if a=='eye': el=float(sys.argv[3]); Q=scene(el); im,e=shot(*Q,camera(el,m.S),np.array([0,0,m.PZ]),16,960,866,sys.argv[2]); print(el,'deg, empty picture %.1f%%'%(100*e))
-    if a=='pic': shot(*scene(35),np.array([-42.,-54,40]),np.array([-6.,0,11]),21,1300,1000,sys.argv[2])
+        B=[(p[1],bbox(p)) for p in m.P if p[0]=='base']; print('overlapping boxes',[(x[0],y[0]) for i,x in enumerate(B) for y in B[:i] if (np.minimum(x[1][3:],y[1][3:])-np.maximum(x[1][:3],y[1][:3])>1e-3).all() and {x[0],y[0]}!={'deck front left','hub'}])
+        C={g:{m.P[k][1]:T.cloud(t,40000,rng)[0] for k,t in p.items()} for g,(p,_,_) in G.items()}; base={n:vox(q) for n,q in C['base'].items()}; meant={('carriage','lift rail'),('tilt block','tilt motor'),('tilt block','ear a'),('tilt block','ear b')}; bad={}
+        for dx in([float(v) for v in sys.argv[2:]] or (0,7,14)):
+            for t in np.linspace(0,1,9):
+                V={g:{n:vox(pose(g,q,t,dx)[0]) for n,q in C[g].items()} for g in('rail','car','head')}; q,e,d=pose('head',np.concatenate(list(C['head'].values())),t,dx)
+                if e>math.radians(46): continue               # the program stops the camera at 45
+                if t in(0,.5,1) or e>math.radians(41): print(f'foot {dx} in closer, rail at {t:.1f}: camera {math.degrees(e):.0f} deg, {d:.1f} in away, head from {q[:,2].min():.1f} to {q[:,2].max():.1f} in high')
+                for g,h in(('head','base'),('head','rail'),('head','car'),('car','rail'),('car','base'),('rail','base')):
+                    for n,u in V[g].items():
+                        for k,w in(base if h=='base' else V[h]).items():
+                            if (n,k) not in meant and len(u&w)>2: bad.setdefault((n,k),[]).append((dx,round(float(t),2)))
+        print('touches',bad); print('length %.1f in, still parts up to %.1f in high'%(max(bbox(p)[3] for p in m.P if p[0]=='base')+37,max(bbox(p)[5] for p in m.P if p[0] in('base','rail'))))
+    if a=='eye': t=float(sys.argv[3]); _,e,d=pose('head',np.zeros((1,3)),t); im,h=shot(*scene(t),camera(math.degrees(e),d-.05),np.array([0,0,m.PZ]),16,960,866,sys.argv[2]); print('%.0f deg, empty picture %.1f%%'%(math.degrees(e),100*h))
+    if a=='pic': shot(*scene(.6),np.array([-50.,-60,42]),np.array([-11.,0,9.5]),21,1300,1000,sys.argv[2])
