@@ -14,7 +14,7 @@ def lean(u0, u1, n0, n1, y, d): return ('lean', *on((u0+u1)/2, (n0+n1)/2), u1-u0
 LOW = -(T0[1]-1.32-.8*UX)/UZ                  # where the rail meets its foot
 BX, BZ = on(LOW+11, 0); FX = on(LOW, 0)[0]-1.6   # brace top; back end of the machine
 PLANS = {'rail': ('base','tracks','rail','car','head'), 'bend': ('base','swing','bend')}   # ('base','swing','lights','arm','slide') was the first one
-PLAN = PLANS[os.environ.get('RIG_PLAN', 'rail')]
+PLAN = PLANS[os.environ.get('RIG_PLAN', 'bend')]
 UP = 2.5; CY, CZ = 5.25, PZ+UP-5.25             # bent arm: ring centre above the lens; middle of the ring's control box, at its lower corner
 P = [ # group, name, colour, shape...
  ('base','base board','#8a6f4d','box',-9,-W,0,21.9,2*W,.5),

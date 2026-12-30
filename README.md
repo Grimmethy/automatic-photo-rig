@@ -1,6 +1,6 @@
 # Automatic Photo Rig
 
-An open-source machine that photographs a whole rack of painted miniatures by itself. You load up to 27 pieces on tiles; the machine carries each one to a turntable, photographs it from all sides, weighs it and puts it back.
+An open-source machine that photographs painted miniatures from all sides. You set a unit of up to 20 on a swap tray; the machine turns the tray and swings the camera and ring light up and down. An older plan with a rack of 27 pieces and a gantry is kept in the repo.
 
 Status: **design.** Nothing is built or bought yet. The movement is worked out and tested in the 3D model; holes, screws and wiring are not designed yet.
 
@@ -15,7 +15,7 @@ This is the master repo: requirements, decisions, the options list, the bill of 
 | `docs/requirements.md` | What the machine must do |
 | `docs/decisions.md` | Settled and open decisions, with dates |
 | `docs/architecture.md` | How the machine works, with the numbers behind it |
-| `docs/machine.md` | The main design: turntable, camera rail with ring light, decorated backstop |
+| `docs/machine.md` | The main design: turntable, bent camera arm with ring light, decorated backstop |
 | `docs/testing.md` | Tests done in the computer before anything is built, shake test included |
 | `docs/plan-2026-06.md` | The first plan, a turntable with fixed camera and lights, kept in full |
 | `options/options.yaml` | Every part and the candidate products for it |

@@ -1,5 +1,5 @@
 """The machine at work: left the machine, right what its camera sees (cropped). animate.py OUTDIR PART PARTS [FRAMES]. Finished frames are skipped."""
-import sys,math,os,time; import numpy as np; from PIL import Image,ImageDraw,ImageFont; import machine_test as M; from machine_test import m,T
+import sys,math,os,time; import numpy as np; from PIL import Image,ImageDraw,ImageFont; os.environ['RIG_PLAN']='rail'; import machine_test as M; from machine_test import m,T
 np.seterr(invalid='ignore'); out,part,parts=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); N=int(sys.argv[4]) if len(sys.argv)>4 else 150
 G={}
 for g in m.PLAN:

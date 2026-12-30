@@ -65,7 +65,7 @@ def camera(el,s): e=math.radians(el); return np.array([-s*math.cos(e),0,m.PZ+s*m
 if __name__=='__main__':
     a=sys.argv[1]
     if a=='bend':                              # bent arm: parts against CAD, then every 5 degrees from 5 to 90 against the still parts
-        G={g:load(g) for g in m.PLAN}; rng=np.random.default_rng(1); vox=lambda q:set(map(tuple,np.floor(q/.1).astype(int)))
+        G={g:load(g) for g in m.PLAN}; rng=np.random.default_rng(1); vox=lambda q:np.unique((np.floor(q/.1).astype(np.int64)+2000)@np.array([16000000,4000,1]))   # one number per 0.1 in cell
         for g,(p,st,bad) in G.items(): print(g,len(p),'parts from CAD, stray faces',st,'wrong',bad)
         B=[(p[1],bbox(p)) for p in m.P if p[0] in('base','swing')]; print('overlapping boxes',[(x[0],y[0]) for i,x in enumerate(B) for y in B[:i] if (np.minimum(x[1][3:],y[1][3:])-np.maximum(x[1][:3],y[1][:3])>1e-3).all() and {x[0],y[0]}!={'deck front left','hub'}])
         still={m.P[k][1]:vox(T.cloud(t,40000,rng)[0]) for g in('base','swing') for k,t in G[g][0].items()}; K=T.kinds(); u=np.concatenate([((K[k]@R.T+o)/25.4+[0,0,m.TOP]).reshape(-1,3) for k,o,R in T.setup('u20-two-rings-wide')]); r=np.hypot(u[:,0],u[:,1]).max(); print('models reach %.1f in from the middle'%r)
@@ -73,8 +73,9 @@ if __name__=='__main__':
         for el in range(5,91,5):
             t=(el-5)/40; Q={n:pose('bend',q,t)[0] for n,q in C.items()}; A=np.concatenate(list(Q.values())); near=np.hypot(A[:,0],A[:,1])[A[:,2]<m.TOP+3.5]
             for n,q in Q.items():
+                v=vox(q)
                 for k,w in still.items():
-                    if (n,k)!=('bent arm hub','arm gearbox') and len(vox(q)&w)>2: bad.setdefault((n,k),[]).append(el)
+                    if (n,k)!=('bent arm hub','arm gearbox') and np.isin(v,w,assume_unique=True).sum()>2: bad.setdefault((n,k),[]).append(el)
             print(f'{el} deg: from {A[:,2].min():.1f} to {A[:,2].max():.1f} in high, sticks out to x {A[:,0].min():.1f}, whole machine {13-0.45-min(-9,A[:,0].min()):.1f} in long, nearest low part {near.min() if len(near) else 99:.1f} in from the middle')
         print('touches',bad)
     if a=='check':

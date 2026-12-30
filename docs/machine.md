@@ -1,23 +1,35 @@
-# The machine: one turntable, swap trays, camera rail with ring light, decorated backstop
+# The machine: one turntable, swap trays, bent camera arm with ring light, decorated backstop
 
 The main design since 2026-12-29. The rack and gantry (`cad/rig.py`) stay as a parked plan for shooting a big batch alone.
 
 ![Machine](machine.png)
 
-A person arranges a unit on a spare tray while the machine shoots the one before it, then swaps trays. The machine only turns the tray and raises or lowers the camera.
+A person arranges a unit on a spare tray while the machine shoots the one before it, then swaps trays. The machine only turns the tray and swings the camera up or down: two motors.
 
-![What the camera sees at 7 and 45 degrees, edges cropped](machine-camera-view.png)
+[The rig moving, seen from one side round to the other](bent-arm-showcase.mp4) (drawn by `cad/showcase.py`)
+
+![What the camera sees at 25 degrees, edges cropped](machine-camera-view.png)
 
 | Module | Now | Other plans to work out |
 |---|---|---|
 | Turntable | 14 in lift-off tray, bearing, belt drive | direct drive, worm drive |
-| Camera and light | camera in the middle of a 12 in ring light, each on its own 1/4 in screw; a leaning rail beside them, on the same base as the turntable, lifts them, a second motor tilts them to stay on the models; the foot slides up to 6 in closer | rail behind the camera (13 in longer), long swing arm on the turntable, hand-set stand |
+| Camera and light | an arm that pivots beside the tray, level with the models, and bends round to the front; the camera sits low in a 12 in ring light that is turned 45 degrees, so its control box and screw are at the lower corner next to the arm | camera rail beside the tray (`RIG_PLAN=rail`, [picture](machine-rail-plan.png)), long swing arm, hand-set stand |
 | Backstop | swap-in picture panel, loose ruins and pillars in front | themes per faction, plain sheet |
 
-Checked with `cad/machine_test.py check`: 46 parts match the CAD export, none overlap, and the moving parts touch nothing at up to 9 heights and 3 foot positions. 38.6 in long, 23 in deep, highest point 24.5 in (the backstop); the ring light reaches 22.7 in.
+## Bent arm (in use)
 
-The camera is a 4K webcam with a 73 degree view (maker's figure, taken as corner to corner: about 65 degrees across). It is 19 in from the middle of the tray for twenty models, 13 in with the foot forward, and runs from 7 to 45 degrees. The raw picture sees past the backstop, so the sides are cropped. The crop follows the camera: about 41 degrees across at both ends of the rail and 44 halfway up, where the camera is an inch closer. With that all twenty models stay in the picture; a fixed crop clips the outer ones halfway up. It is tightest at the lowest angle.
+The pivot is level with the middle of the models, so the camera is always 19 in away and always aimed at them. One crop, about 41 degrees across, fits every angle.
 
-[The machine moving, next to its camera view](machine-moving.mp4) (drawn by `cad/animate.py`).
+Checked with `cad/machine_test.py bend`: 41 parts match the CAD export, none overlap, and the arm touches nothing at every 5 degrees from 5 to 90. 34 in long, 23 in deep, highest point 24.5 in (the backstop) when working from 5 to 45 degrees.
 
-Not done: bearings and screws, tray pins, cables, end switches, shake test of the rail, parts list.
+Folded straight up it is 21.6 in long, but it passes 26 in high on the way, at 65 to 70 degrees. A shorter arm could fix that. The arm motor carries the weight of the arm, light and camera; a worm gear is planned so that it does not drop when the power is off. The camera does not come closer for small units: crop, or slide its clamp by hand.
+
+## Camera rail (other plan)
+
+A leaning rail lifts the camera and light, a second motor tilts them, and the foot slides up to 6 in closer. 46 parts, no contact at up to 9 heights and 3 foot positions, 38.6 in long, 7 to 45 degrees. The camera is an inch closer halfway up, so the crop has to follow it (41 to 44 degrees across). [Moving, next to its camera view](machine-moving.mp4) (drawn by `cad/animate.py`).
+
+## The camera
+
+A 4K webcam with a 73 degree view (maker's figure, taken as corner to corner: about 65 degrees across). The raw picture sees past the backstop, so the sides are cropped.
+
+Not done: bearings and screws, tray pins, cables, end switches, weights, arm gear, shake test of the arm, parts list.
