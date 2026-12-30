@@ -10,6 +10,7 @@ This is the master repo: requirements, decisions, the options list, the bill of 
 
 | Doc | What it holds |
 |---|---|
+| `docs/modules/` | The machine in modules, with several plans for each; the gantry first |
 | `docs/parts/` | One page per piece: made parts, bought parts and assembly |
 | `docs/requirements.md` | What the machine must do |
 | `docs/decisions.md` | Settled and open decisions, with dates |
