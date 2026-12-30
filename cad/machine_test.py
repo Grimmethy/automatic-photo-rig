@@ -66,8 +66,8 @@ if __name__=='__main__':
         G={g:load(g) for g in m.PLAN}; rng=np.random.default_rng(1); vox=lambda q:set(map(tuple,np.floor(q/.1).astype(int)))
         for g,(p,st,bad) in G.items(): print(g,len(p),'parts from CAD, stray faces',st,'wrong',bad)
         B=[(p[1],bbox(p)) for p in m.P if p[0]=='base']; print('overlapping boxes',[(x[0],y[0]) for i,x in enumerate(B) for y in B[:i] if (np.minimum(x[1][3:],y[1][3:])-np.maximum(x[1][:3],y[1][:3])>1e-3).all() and {x[0],y[0]}!={'deck front left','hub'}])
-        C={g:{m.P[k][1]:T.cloud(t,40000,rng)[0] for k,t in p.items()} for g,(p,_,_) in G.items()}; base={n:vox(q) for n,q in C['base'].items()}; meant={('carriage','lift rail'),('tilt block','tilt motor'),('tilt block','ear a'),('tilt block','ear b')}; bad={}
-        for dx in([float(v) for v in sys.argv[2:]] or (0,7,14)):
+        C={g:{m.P[k][1]:T.cloud(t,40000,rng)[0] for k,t in p.items()} for g,(p,_,_) in G.items()}; base={n:vox(q) for n,q in C['base'].items()}; meant={('carriage','lift rail'),('tilt arm','tilt motor'),('rail foot','track a'),('rail foot','track b')}; bad={}
+        for dx in([float(v) for v in sys.argv[2:]] or (0,3,6)):
             for t in np.linspace(0,1,9):
                 V={g:{n:vox(pose(g,q,t,dx)[0]) for n,q in C[g].items()} for g in('rail','car','head')}; q,e,d=pose('head',np.concatenate(list(C['head'].values())),t,dx)
                 if e>math.radians(46): continue               # the program stops the camera at 45
@@ -76,6 +76,6 @@ if __name__=='__main__':
                     for n,u in V[g].items():
                         for k,w in(base if h=='base' else V[h]).items():
                             if (n,k) not in meant and len(u&w)>2: bad.setdefault((n,k),[]).append((dx,round(float(t),2)))
-        print('touches',bad); print('length %.1f in, still parts up to %.1f in high'%(max(bbox(p)[3] for p in m.P if p[0]=='base')+37,max(bbox(p)[5] for p in m.P if p[0] in('base','rail'))))
-    if a=='eye': t=float(sys.argv[3]); _,e,d=pose('head',np.zeros((1,3)),t); im,h=shot(*scene(t),camera(math.degrees(e),d-.05),np.array([0,0,m.PZ]),16,960,866,sys.argv[2]); print('%.0f deg, empty picture %.1f%%'%(math.degrees(e),100*h))
-    if a=='pic': shot(*scene(.6),np.array([-50.,-60,42]),np.array([-11.,0,9.5]),21,1300,1000,sys.argv[2])
+        print('touches',bad); print('length %.1f in, still parts up to %.1f in high'%(max(bbox(p)[3] for p in m.P if p[0]=='base')-m.FX,max(bbox(p)[5] for p in m.P if p[0] in('base','rail'))))
+    if a=='eye': t=float(sys.argv[3]); _,e,d=pose('head',np.zeros((1,3)),t); im,h=shot(*scene(t),camera(math.degrees(e),d-.05),np.array([0,0,m.PZ]),20.6,960,926,sys.argv[2]); print('%.0f deg, empty picture %.1f%%'%(math.degrees(e),100*h))
+    if a=='pic': shot(*scene(.6),np.array([-44.,-52,40]),np.array([-4.5,0,9.5]),21,1300,1000,sys.argv[2])

@@ -2,12 +2,6 @@ links:
   - part: :carriage
     name: carriage
     location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :ear-a
-    name: ear-a
-    location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :ear-b
-    name: ear-b
-    location: [[0, 0, 0], [0, 0, 1], 0]
   - part: :tilt-motor
     name: tilt-motor
     location: [[0, 0, 0], [0, 0, 1], 0]

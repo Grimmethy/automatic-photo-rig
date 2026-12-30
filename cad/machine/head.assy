@@ -14,6 +14,9 @@ links:
   - part: :ring-arm
     name: ring-arm
     location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :tilt-arm
+    name: tilt-arm
+    location: [[0, 0, 0], [0, 0, 1], 0]
   - part: :tilt-block
     name: tilt-block
     location: [[0, 0, 0], [0, 0, 1], 0]
