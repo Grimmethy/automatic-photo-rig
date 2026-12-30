@@ -1,409 +1,418 @@
 links:
   - part: :rack-wall0
     name: rack-wall0
-    location: [[28.575, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[28.575, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall1
-    location: [[180.975, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[180.975, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall2
-    location: [[333.375, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[333.375, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall3
-    location: [[485.775, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[485.775, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall4
-    location: [[638.175, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[638.175, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall5
-    location: [[790.575, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[790.575, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall6
-    location: [[942.975, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[942.975, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall7
-    location: [[1095.375, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[1095.375, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall8
-    location: [[1247.775, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[1247.775, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-wall0
     name: rack-wall9
-    location: [[1400.175, 38.100, 6.350], [0, 0, 1], 0]
+    location: [[1400.175, 469.900, 6.350], [0, 0, 1], 0]
   - part: :rack-floor
     name: rack-floor
-    location: [[28.575, 38.100, 0.000], [0, 0, 1], 0]
+    location: [[28.575, 469.900, 0.000], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l00
-    location: [[34.925, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[34.925, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r00
-    location: [[161.925, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[161.925, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l01
-    location: [[34.925, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[34.925, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r01
-    location: [[161.925, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[161.925, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l02
-    location: [[34.925, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[34.925, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r02
-    location: [[161.925, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[161.925, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l10
-    location: [[187.325, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[187.325, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r10
-    location: [[314.325, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[314.325, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l11
-    location: [[187.325, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[187.325, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r11
-    location: [[314.325, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[314.325, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l12
-    location: [[187.325, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[187.325, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r12
-    location: [[314.325, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[314.325, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l20
-    location: [[339.725, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[339.725, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r20
-    location: [[466.725, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[466.725, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l21
-    location: [[339.725, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[339.725, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r21
-    location: [[466.725, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[466.725, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l22
-    location: [[339.725, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[339.725, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r22
-    location: [[466.725, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[466.725, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l30
-    location: [[492.125, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[492.125, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r30
-    location: [[619.125, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[619.125, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l31
-    location: [[492.125, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[492.125, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r31
-    location: [[619.125, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[619.125, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l32
-    location: [[492.125, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[492.125, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r32
-    location: [[619.125, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[619.125, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l40
-    location: [[644.525, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[644.525, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r40
-    location: [[771.525, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[771.525, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l41
-    location: [[644.525, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[644.525, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r41
-    location: [[771.525, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[771.525, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l42
-    location: [[644.525, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[644.525, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r42
-    location: [[771.525, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[771.525, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l50
-    location: [[796.925, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[796.925, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r50
-    location: [[923.925, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[923.925, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l51
-    location: [[796.925, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[796.925, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r51
-    location: [[923.925, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[923.925, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l52
-    location: [[796.925, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[796.925, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r52
-    location: [[923.925, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[923.925, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l60
-    location: [[949.325, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[949.325, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r60
-    location: [[1076.325, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[1076.325, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l61
-    location: [[949.325, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[949.325, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r61
-    location: [[1076.325, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[1076.325, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l62
-    location: [[949.325, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[949.325, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r62
-    location: [[1076.325, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[1076.325, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l70
-    location: [[1101.725, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[1101.725, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r70
-    location: [[1228.725, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[1228.725, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l71
-    location: [[1101.725, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[1101.725, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r71
-    location: [[1228.725, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[1228.725, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l72
-    location: [[1101.725, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[1101.725, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r72
-    location: [[1228.725, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[1228.725, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l80
-    location: [[1254.125, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[1254.125, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r80
-    location: [[1381.125, 38.100, 38.100], [0, 0, 1], 0]
+    location: [[1381.125, 469.900, 38.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l81
-    location: [[1254.125, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[1254.125, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r81
-    location: [[1381.125, 38.100, 228.600], [0, 0, 1], 0]
+    location: [[1381.125, 469.900, 228.600], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-l82
-    location: [[1254.125, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[1254.125, 469.900, 419.100], [0, 0, 1], 0]
   - part: :ledge-l00
     name: ledge-r82
-    location: [[1381.125, 38.100, 419.100], [0, 0, 1], 0]
+    location: [[1381.125, 469.900, 419.100], [0, 0, 1], 0]
   - part: :tile00
     name: tile00
-    location: [[44.450, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[44.450, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile01
-    location: [[44.450, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[44.450, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile02
-    location: [[44.450, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[44.450, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile10
-    location: [[196.850, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[196.850, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile11
-    location: [[196.850, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[196.850, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile12
-    location: [[196.850, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[196.850, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile20
-    location: [[349.250, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[349.250, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile21
-    location: [[349.250, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[349.250, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile22
-    location: [[349.250, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[349.250, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile30
-    location: [[501.650, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[501.650, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile31
-    location: [[501.650, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[501.650, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile32
-    location: [[501.650, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[501.650, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile40
-    location: [[654.050, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[654.050, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile42
-    location: [[654.050, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[654.050, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile50
-    location: [[806.450, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[806.450, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile51
-    location: [[806.450, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[806.450, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile52
-    location: [[806.450, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[806.450, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile60
-    location: [[958.850, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[958.850, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile61
-    location: [[958.850, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[958.850, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile62
-    location: [[958.850, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[958.850, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile70
-    location: [[1111.250, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[1111.250, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile71
-    location: [[1111.250, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[1111.250, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile72
-    location: [[1111.250, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[1111.250, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile80
-    location: [[1263.650, 44.450, 44.450], [0, 0, 1], 0]
+    location: [[1263.650, 476.250, 44.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile81
-    location: [[1263.650, 44.450, 234.950], [0, 0, 1], 0]
+    location: [[1263.650, 476.250, 234.950], [0, 0, 1], 0]
   - part: :tile00
     name: tile82
-    location: [[1263.650, 44.450, 425.450], [0, 0, 1], 0]
+    location: [[1263.650, 476.250, 425.450], [0, 0, 1], 0]
   - part: :tile00
     name: tile-carried
-    location: [[654.050, 209.550, 241.300], [0, 0, 1], 0]
+    location: [[654.050, 311.150, 241.300], [0, 0, 1], 0]
   - part: :track-board
     name: track-board
-    location: [[27.940, 234.950, 0.000], [0, 0, 1], 0]
-  - part: :floor-track
-    name: floor-track
-    location: [[30.480, 267.056, 6.350], [0, 0, 1], 0]
+    location: [[27.940, 330.200, 0.000], [0, 0, 1], 0]
   - part: :drive-belt
     name: drive-belt
-    location: [[30.480, 288.290, 6.350], [0, 0, 1], 0]
+    location: [[30.480, 369.570, 6.350], [0, 0, 1], 0]
+  - part: :floor-track-a
+    name: floor-track-a
+    location: [[30.480, 397.866, 6.350], [0, 0, 1], 0]
+  - part: :floor-track-a
+    name: floor-track-b
+    location: [[30.480, 339.446, 6.350], [0, 0, 1], 0]
   - part: :post0
     name: post0
-    location: [[0.000, 260.350, 6.350], [0, 0, 1], 0]
+    location: [[0.000, 361.950, 6.350], [0, 0, 1], 0]
   - part: :post0
     name: post1
-    location: [[1955.800, 260.350, 6.350], [0, 0, 1], 0]
+    location: [[1955.800, 361.950, 6.350], [0, 0, 1], 0]
   - part: :foot0
     name: foot0
-    location: [[0.000, 209.550, 0.000], [0, 0, 1], 0]
+    location: [[0.000, 311.150, 0.000], [0, 0, 1], 0]
   - part: :foot0
     name: foot1
-    location: [[1955.800, 209.550, 0.000], [0, 0, 1], 0]
+    location: [[1955.800, 311.150, 0.000], [0, 0, 1], 0]
   - part: :top-beam
     name: top-beam
-    location: [[0.000, 260.350, 609.600], [0, 0, 1], 0]
+    location: [[0.000, 361.950, 609.600], [0, 0, 1], 0]
   - part: :tt-base
     name: tt-base
-    location: [[1631.950, 76.200, 0.000], [0, 0, 1], 0]
+    location: [[1631.950, 457.200, 0.000], [0, 0, 1], 0]
   - part: :tt-sensor
     name: tt-sensor
-    location: [[1648.460, 127.000, 6.350], [0, 0, 1], 0]
+    location: [[1648.460, 508.000, 6.350], [0, 0, 1], 0]
   - part: :tt-plate
     name: tt-plate
-    location: [[1638.300, 82.550, 19.050], [0, 0, 1], 0]
+    location: [[1638.300, 463.550, 19.050], [0, 0, 1], 0]
   - part: :tt-motor
     name: tt-motor
-    location: [[1667.891, 112.141, 25.400], [0, 0, 1], 0]
+    location: [[1667.891, 493.141, 25.400], [0, 0, 1], 0]
   - part: :tt-motor
     name: x-motor
-    location: [[854.710, 254.381, 25.705], [0, 0, 1], 0]
+    location: [[875.030, 353.441, 25.705], [0, 0, 1], 0]
   - part: :tt-motor
     name: lift-motor
-    location: [[808.990, 299.720, 553.720], [0, 0, 1], 0]
+    location: [[808.990, 305.562, 553.720], [0, 0, 1], 0]
   - part: :tt-hub
     name: tt-hub
-    location: [[1654.175, 98.425, 63.500], [0, 0, 1], 0]
+    location: [[1654.175, 479.425, 63.500], [0, 0, 1], 0]
   - part: :backdrop
     name: backdrop
-    location: [[1422.400, 33.020, 0.000], [0, 0, 1], 0]
+    location: [[1422.400, 612.140, 0.000], [0, 0, 1], 0]
   - part: :light-l
     name: light-l
-    location: [[1422.400, 50.800, 101.600], [0, 0, 1], 0]
+    location: [[1422.400, 457.200, 101.600], [0, 0, 1], 0]
   - part: :light-l
     name: light-r
-    location: [[1930.400, 50.800, 101.600], [0, 0, 1], 0]
+    location: [[1930.400, 457.200, 101.600], [0, 0, 1], 0]
   - part: :light-top
     name: light-top
-    location: [[1447.800, 419.100, 558.800], [0, 0, 1], 0]
+    location: [[1447.800, 203.200, 558.800], [0, 0, 1], 0]
   - part: :camera
     name: camera
-    location: [[1638.300, 425.450, 127.000], [0, 0, 1], 0]
+    location: [[1638.300, 171.450, 127.000], [0, 0, 1], 0]
   - part: :camera-arm
     name: camera-arm
-    location: [[1676.400, 476.250, 152.400], [0, 0, 1], 0]
+    location: [[1676.400, 133.350, 152.400], [0, 0, 1], 0]
   - part: :camera-post
     name: camera-post
-    location: [[1676.400, 514.350, 0.000], [0, 0, 1], 0]
+    location: [[1676.400, 107.950, 0.000], [0, 0, 1], 0]
   - part: :base-plate
     name: base-plate
-    location: [[797.560, 234.950, 19.355], [0, 0, 1], 0]
+    location: [[797.560, 330.200, 19.355], [0, 0, 1], 0]
   - part: :base-block0
     name: base-block0
-    location: [[798.830, 259.588, 14.859], [0, 0, 1], 0]
+    location: [[798.830, 390.398, 14.859], [0, 0, 1], 0]
   - part: :base-block0
     name: base-block1
-    location: [[877.570, 259.588, 14.859], [0, 0, 1], 0]
+    location: [[882.650, 390.398, 14.859], [0, 0, 1], 0]
+  - part: :base-block0
+    name: base-block2
+    location: [[798.830, 331.978, 14.859], [0, 0, 1], 0]
+  - part: :base-block0
+    name: base-block3
+    location: [[882.650, 331.978, 14.859], [0, 0, 1], 0]
   - part: :mast
     name: mast
-    location: [[808.990, 247.650, 25.705], [0, 0, 1], 0]
+    location: [[808.990, 349.250, 25.705], [0, 0, 1], 0]
   - part: :mast-rail
     name: mast-rail
-    location: [[800.989, 267.056, 26.670], [0, 0, 1], 0]
+    location: [[800.989, 368.656, 26.670], [0, 0, 1], 0]
   - part: :top-guide-a
     name: top-guide-a
-    location: [[802.640, 247.650, 594.665], [0, 0, 1], 0]
+    location: [[802.640, 388.620, 594.665], [0, 0, 1], 0]
   - part: :top-guide-a
     name: top-guide-b
-    location: [[802.640, 287.020, 594.665], [0, 0, 1], 0]
+    location: [[802.640, 349.250, 594.665], [0, 0, 1], 0]
   - part: :lift-bracket
     name: lift-bracket
-    location: [[808.990, 298.450, 548.640], [0, 0, 1], 0]
+    location: [[808.990, 303.530, 548.640], [0, 0, 1], 0]
   - part: :lift-screw
     name: lift-screw
-    location: [[826.186, 316.916, 48.260], [0, 0, 1], 0]
+    location: [[826.186, 322.783, 48.260], [0, 0, 1], 0]
   - part: :lift-plate
     name: lift-plate
-    location: [[789.635, 241.300, 215.595], [0, 0, 1], 0]
+    location: [[789.635, 342.900, 215.595], [0, 0, 1], 0]
   - part: :lift-block0
     name: lift-block0
-    location: [[795.985, 259.588, 230.835], [0, 0, 1], 0]
+    location: [[795.985, 361.188, 230.835], [0, 0, 1], 0]
   - part: :lift-block0
     name: lift-block1
-    location: [[795.985, 259.588, 281.635], [0, 0, 1], 0]
+    location: [[795.985, 361.188, 281.635], [0, 0, 1], 0]
   - part: :nut-bracket
     name: nut-bracket
-    location: [[795.985, 298.958, 296.875], [0, 0, 1], 0]
+    location: [[795.985, 342.900, 296.875], [0, 0, 1], 0]
   - part: :fork-arm
     name: fork-arm
-    location: [[697.230, 190.500, 215.595], [0, 0, 1], 0]
+    location: [[697.230, 254.000, 215.595], [0, 0, 1], 0]
   - part: :fork-rail
     name: fork-rail
-    location: [[711.556, 193.040, 221.945], [0, 0, 1], 0]
+    location: [[711.556, 254.762, 221.945], [0, 0, 1], 0]
   - part: :fork-motor-bracket
     name: fork-motor-bracket
-    location: [[789.635, 342.900, 215.595], [0, 0, 1], 0]
+    location: [[789.635, 254.000, 215.595], [0, 0, 1], 0]
   - part: :fork-motor
     name: fork-motor
-    location: [[758.571, 346.964, 244.348], [0, 0, 1], 0]
+    location: [[758.571, 258.318, 244.348], [0, 0, 1], 0]
   - part: :fork-plate
     name: fork-plate
-    location: [[664.210, 342.900, 234.950], [0, 0, 1], 0]
+    location: [[664.210, 256.540, 234.950], [0, 0, 1], 0]
   - part: :fork-block
     name: fork-block
-    location: [[704.088, 345.440, 230.454], [0, 0, 1], 0]
+    location: [[704.088, 256.794, 230.454], [0, 0, 1], 0]
   - part: :prong-l
     name: prong-l
-    location: [[666.750, 203.200, 234.950], [0, 0, 1], 0]
+    location: [[666.750, 304.800, 234.950], [0, 0, 1], 0]
   - part: :prong-l
     name: prong-r
-    location: [[755.650, 203.200, 234.950], [0, 0, 1], 0]
+    location: [[755.650, 304.800, 234.950], [0, 0, 1], 0]
   - part: :piece
     name: piece
-    location: [[692.150, 247.650, 247.650], [0, 0, 1], 0]
+    location: [[692.150, 349.250, 247.650], [0, 0, 1], 0]

@@ -6,7 +6,7 @@ OUT=HERE.parent/'docs/parts'
 MADE={
 'rack wall':('Rack',None,'plywood or printed in halves','Stands upright and carries the ledges on both sides.','rack floor, tile ledge','slots or screws into the floor'),
 'rack floor':('Rack',None,'plywood','Holds the rack walls at an even spacing and square.','rack wall','slots for the walls, screws to the counter'),
-'tile ledge':('Rack',None,'printed','Holds one side of a tile and leaves the middle open for the fork.','rack wall, tile','lead-in edge that centres the tile, screw holes'),
+'tile ledge':('Rack',None,'printed','Holds one side of a tile and leaves the middle open for the fork.','rack wall, tile','lead-in edge that centres the tile, a low stop so a person cannot push a tile through to the machine, screw holes'),
 'tile':('Rack',None,'plywood, acrylic or printed','The square every miniature stands on. The machine only ever touches the tile.','tile ledge, fork prong, turntable hub','grip surface, a printed code to tell tiles apart, a feature that locates it on the hub'),
 'track board':('Track and frame',None,'plywood strip','Flat, straight base for the floor track and the belt.','floor track, end post','screws, shims for an uneven counter'),
 'end post':('Track and frame',None,'aluminium profile, 1 inch','Holds up the top beam at each end.','post foot, top beam','brackets'),
@@ -14,7 +14,7 @@ MADE={
 'top beam':('Track and frame',None,'aluminium profile, 1 inch','Steers the top of the mast. It carries no weight.','end post, top guide','joint, if bought in two lengths'),
 'belt clamp':('Track and frame',2,'printed','Holds each end of the travel belt and tightens it.','drive belt, track board','everything: not drawn yet'),
 'base carriage plate':('Lift',None,'aluminium plate','Rides on the floor track and carries the mast and the travel motor.','rails and blocks, mast, motors','holes for blocks, motor and mast; belt rollers'),
-'mast':('Lift',None,'aluminium profile, 1 x 2 inch','The upright the lift climbs.','base carriage plate, rails and blocks, top guide','foot bracket'),
+'mast':('Lift',None,'aluminium profile, 2 x 2 inch','The upright the lift climbs.','base carriage plate, rails and blocks, top guide','foot bracket'),
 'top guide':('Lift',None,'printed, with small rollers','Runs along both sides of the top beam and keeps the mast from leaning.','top beam, mast','rollers and adjustment'),
 'lift motor bracket':('Lift',None,'aluminium or printed','Holds the lift motor at the top of the mast.','motors, lift screw and nut, mast','holes, bearing'),
 'lift plate':('Lift',None,'aluminium plate','Moves up and down on the mast and carries the fork.','rails and blocks, fork arm, lift nut bracket','holes'),
@@ -36,7 +36,7 @@ MADE={
 # bought parts: id: (section, quantity, what it must do, drawing groups it covers)
 BUY={
 'motors':('Drives',4,'Size 17 stepper motors: travel, lift, fork, turntable. The hardest job needs about 0.07 Nm; a common one holds about 0.4 Nm. Drawn 1.34 in (34 mm) long.',['motor']),
-'rails and blocks':('Drives',3,'12 mm miniature linear rails: 75.6 in (1920 mm, may be joined) for travel, 19.7 in (500 mm) for the lift, 7.9 in (200 mm) for the fork, with 5 long blocks.',['floor track','mast rail','fork rail','linear block']),
+'rails and blocks':('Drives',4,'12 mm miniature linear rails: two of 75.6 in (1920 mm, may be joined) for travel, 19.7 in (500 mm) for the lift, 7.9 in (200 mm) for the fork, with 7 long blocks.',['floor track','mast rail','fork rail','linear block']),
 'belts and pulleys':('Drives',2,'2 mm pitch toothed belt: a fixed one along the floor track, a small loop for the fork.',['drive belt']),
 'lift screw and nut':('Drives',1,'8 mm screw with 2 mm pitch, 500 mm long, so the fork stays up when the power goes off.',['lift screw']),
 'weight sensor':('Photo station',1,'Bar load cell with amplifier. It weighs the piece while it stands on the turntable; range 2 kg or more, because it also carries the motor and tile.',['weight sensor']),

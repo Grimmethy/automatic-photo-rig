@@ -20,6 +20,8 @@
 | Normal | 8 Hz | 0.44 mm | 0.24 mm |
 | Stiff | 12 Hz | 0.18 mm | 0.11 mm |
 
+That was the first frame with 0.9 kg. The stronger frame, normal build and plain start: 0.21 mm with 0.9 kg, 0.29 mm with 2.7 kg, 0.40 mm with 5 kg.
+
 At 0.5 m/s2. The fork has 1.3 mm of room. The shaking about doubles what the piece feels, to 1.0 m/s2; a thin model tips at about 2.0. At twice that acceleration, with a plain start, it reaches the tipping point.
 
 A stiffer belt or carriage helps more than a thicker mast. The stiffness of belt, wheels and joints is estimated, so the test covers a loose, a normal and a stiff build. The first real part gets a tap test (a phone's motion sensor is enough) and the measured number replaces the estimate.

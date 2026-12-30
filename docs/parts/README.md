@@ -12,14 +12,14 @@ One page per piece. Written by `cad/pages.py`; change sizes in `cad/rig.py`, tex
 | [rack floor](made-rack-floor.md) | Rack | 1 | 54.25 x 5.5 x 0.25 | outside size drawn |
 | [tile ledge](made-tile-ledge.md) | Rack | 54 | 0.75 x 5.5 x 0.25 | outside size drawn |
 | [tile](made-tile.md) | Rack | 27 | 5 x 5 x 0.25 | outside size drawn |
-| [track board](made-track-board.md) | Track and frame | 1 | 75.8 x 3 x 0.25 | outside size drawn |
+| [track board](made-track-board.md) | Track and frame | 1 | 75.8 x 3.5 x 0.25 | outside size drawn |
 | [end post](made-end-post.md) | Track and frame | 2 | 1 x 1 x 23.75 | outside size drawn |
 | [post foot](made-post-foot.md) | Track and frame | 2 | 1 x 5 x 0.25 | outside size drawn |
 | [top beam](made-top-beam.md) | Track and frame | 1 | 78 x 1 x 1 | outside size drawn |
 | [belt clamp](made-belt-clamp.md) | Track and frame | 2 | to be drawn | not drawn yet |
-| [base carriage plate](made-base-carriage-plate.md) | Lift | 1 | 5 x 3 x 0.25 | outside size drawn |
-| [mast](made-mast.md) | Lift | 1 | 1 x 2 x 22.4 | outside size drawn |
-| [top guide](made-top-guide.md) | Lift | 2 | 1.5 x 0.45 x 1.4 | outside size drawn |
+| [base carriage plate](made-base-carriage-plate.md) | Lift | 1 | 5.2 x 3.5 x 0.25 | outside size drawn |
+| [mast](made-mast.md) | Lift | 1 | 2 x 2 x 22.4 | outside size drawn |
+| [top guide](made-top-guide.md) | Lift | 2 | 2.5 x 0.45 x 1.4 | outside size drawn |
 | [lift motor bracket](made-lift-motor-bracket.md) | Lift | 1 | 1.67 x 1.8 x 0.2 | outside size drawn |
 | [lift plate](made-lift-plate.md) | Lift | 1 | 0.25 x 2.5 x 4.5 | outside size drawn |
 | [lift nut bracket](made-lift-nut-bracket.md) | Lift | 1 | 1.9 x 0.23 x 0.6 | outside size drawn |
@@ -43,7 +43,7 @@ One page per piece. Written by `cad/pages.py`; change sizes in `cad/rig.py`, tex
 | Page | Section | Number |
 |---|---|---|
 | [motors](buy-motors.md) | Drives | 4 |
-| [rails and blocks](buy-rails-and-blocks.md) | Drives | 3 |
+| [rails and blocks](buy-rails-and-blocks.md) | Drives | 4 |
 | [belts and pulleys](buy-belts-and-pulleys.md) | Drives | 2 |
 | [lift screw and nut](buy-lift-screw-and-nut.md) | Drives | 1 |
 | [weight sensor](buy-weight-sensor.md) | Photo station | 1 |

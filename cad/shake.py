@@ -4,6 +4,7 @@ import math,sys; import numpy as np
 E,IN=69e9,.0254; H=22.4*IN; N=16; WEAK,STRONG=.0833*4.162e-7,.3078*4.162e-7      # 1 x 2 in profile; travel bends it the weak way
 TIP=9.81*12.5/60                                                                # m/s2 that tips a thin model (25 mm base, weight 60 mm up)
 CASES={'soft':(8e3,1500,.01),'middle':(19e3,4000,.02),'stiff':(4e4,2e4,.03)}      # belt N/m, carriage+joint Nm/rad, damping
+SQUARE=.55*4.162e-7   # 2 x 2 in profile, about
 def model(I=WEAK,belt=19e3,rot=4000,lift=.42,load=.9,arm=1.0,top=.35,rail=.35,base=1.3,ktop=0):
     n=N+1; L=H/N; K=np.zeros((2*n,2*n)); M=np.zeros_like(K); mu=(1.3*H+rail)/H   # kg/m, profile plus lift rail and screw
     k=E*I/L**3*np.array([[12,6*L,-12,6*L],[6*L,4*L*L,-6*L,2*L*L],[-12,-6*L,12,-6*L],[6*L,2*L*L,-6*L,4*L*L]])
@@ -39,3 +40,6 @@ if __name__=='__main__':
             y=190+i*210; s=90/top; X=lambda t: 330+t*930/r['t'][-1]; D.text((40,y-40),{'soft':'Loose build','middle':'Normal build'}[c],font=F(24),fill='black'); D.text((40,y-6),{'plain':'plain start and stop','smooth':'eased start and stop'}[k],font=F(20),fill='#555555'); D.text((40,y+22),f"up to {r['sway']:.2f} mm",font=F(20),fill='#b00020')
             D.line([330,y,1260,y],fill='#bbbbbb'); D.line([X(r['end']),y-90,X(r['end']),y+90],fill='#2f7d32',width=2); D.line([(X(t),y-v*s) for t,v in zip(r['t'][::25],r['x'][::25])],fill='#1f5fa8',width=2)
         D.text((330,960),'green line: the machine has arrived. Every row has the same scale.',font=F(20),fill='#2f7d32'); im.save(sys.argv[1])
+    print('design load 2.7 kg, 0.5 m/s2, plain start:'); 
+    for n,kw in (('first frame',dict()),('strong frame: 2x2 mast, two rails, wide belt',dict(I=SQUARE,belt=38e3,rot=12000,base=2.0,rail=.9))):
+        for ld in (.9,2.7,5.0): M,K,_,_=model(load=ld,arm=1.2,**kw); f=modes(M,K)[0][0]; print(f'  {n}, {ld} kg: {f/6.2832:.1f} Hz, sway about {2*500/f**2:.2f} mm')

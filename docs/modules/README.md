@@ -10,4 +10,4 @@ The machine is built from modules that can each be planned, built and tested alo
 | Photo station | Camera, lights, backdrop | centre of the turntable, lens 11.5 in away | one so far |
 | Control | Runs the motors, talks to the computer | one USB connection for each module | see the gantry plans |
 
-Fixed for every plan: the tile is 5 x 5 x 0.25 in, and the fork lifts it from below between two ledges.
+The person uses the front of the rack, the gantry the back. Fixed for every plan: the tile is 5 x 5 x 0.25 in, and the fork lifts it from below between two ledges.
