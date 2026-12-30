@@ -33,7 +33,7 @@ The backstop is 24.5 in high. Folded straight up the rig is 21.6 in long; slide 
 
 ![Short, for five models](machine-short.png) ![Folded over the tray](machine-folded.png)
 
-Checked with `cad/machine_test.py bend 13` (16, 19, 21): 46 parts match the CAD export, none overlap, and the arm touches nothing at every 5 degrees from 5 to 90 at all four lengths. The video was drawn before the arm became adjustable. The arm motor carries the weight of the arm, light and camera; a worm gear is planned so that it does not drop when the power is off.
+Checked with `cad/machine_test.py bend 13` (16, 19, 21): 46 parts match the CAD export, none overlap, and the arm touches nothing at every 5 degrees from 5 to 90 at all four lengths. In the video the arm slides from 19 to 14 in and back; on the real arm that is set by hand. The arm motor carries the weight of the arm, light and camera; a worm gear is planned so that it does not drop when the power is off.
 
 ## Camera rail (other plan)
 
