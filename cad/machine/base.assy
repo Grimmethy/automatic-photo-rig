@@ -1,0 +1,112 @@
+links:
+  - part: :base-board
+    name: base-board
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :bearing-post
+    name: bearing-post
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :big-pulley
+    name: big-pulley
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :hub
+    name: hub
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :platter
+    name: platter
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :tray
+    name: tray
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :tray-motor
+    name: tray-motor
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :tray-motor-pulley
+    name: tray-motor-pulley
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :control-box
+    name: control-box
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :deck-front-left
+    name: deck-front-left
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :deck-back
+    name: deck-back
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :skirt-person-side
+    name: skirt-person-side
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :skirt-camera-side
+    name: skirt-camera-side
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :skirt-back-a
+    name: skirt-back-a
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :skirt-back-b
+    name: skirt-back-b
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :art-panel
+    name: art-panel
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :upright-a
+    name: upright-a
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :upright-b
+    name: upright-b
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :top-rail
+    name: top-rail
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :light-arm-a
+    name: light-arm-a
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :light-arm-b
+    name: light-arm-b
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :light-front
+    name: light-front
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :light-back
+    name: light-back
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :ruin-wall-tall
+    name: ruin-wall-tall
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :ruin-wall-low
+    name: ruin-wall-low
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :pillar-foot
+    name: pillar-foot
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :pillar
+    name: pillar
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :pillar-head
+    name: pillar-head
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :broken-pillar-foot
+    name: broken-pillar-foot
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :broken-pillar
+    name: broken-pillar
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :rubble-a
+    name: rubble-a
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :rubble-b
+    name: rubble-b
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :rubble-c
+    name: rubble-c
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :rubble-d
+    name: rubble-d
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :arm-bracket
+    name: arm-bracket
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :arm-gearbox
+    name: arm-gearbox
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :arm-motor
+    name: arm-motor
+    location: [[0, 0, 0], [0, 0, 1], 0]

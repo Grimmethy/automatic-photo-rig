@@ -1,0 +1,184 @@
+desc: "Photo turntable with camera arm and decorated backstop"
+partcad: ">=0.10.43"
+parts:
+  solid:
+    type: build123d
+    path: turntable.py
+    parameters:
+      i: {type: float, default: 0.0}
+      v: {type: float, default: 0.0}
+  base-board:
+    type: enrich
+    source: :solid
+    with: {i: 0.0, v: 76893.0}
+  bearing-post:
+    type: enrich
+    source: :solid
+    with: {i: 1.0, v: 90217.0}
+  big-pulley:
+    type: enrich
+    source: :solid
+    with: {i: 2.0, v: 55293.0}
+  hub:
+    type: enrich
+    source: :solid
+    with: {i: 3.0, v: 37677.0}
+  platter:
+    type: enrich
+    source: :solid
+    with: {i: 4.0, v: 70026.0}
+  tray:
+    type: enrich
+    source: :solid
+    with: {i: 5.0, v: 91981.0}
+  tray-motor:
+    type: enrich
+    source: :solid
+    with: {i: 6.0, v: 65822.0}
+  tray-motor-pulley:
+    type: enrich
+    source: :solid
+    with: {i: 7.0, v: 14892.0}
+  control-box:
+    type: enrich
+    source: :solid
+    with: {i: 8.0, v: 17304.0}
+  deck-front-left:
+    type: enrich
+    source: :solid
+    with: {i: 9.0, v: 15924.0}
+  deck-back:
+    type: enrich
+    source: :solid
+    with: {i: 10.0, v: 78739.0}
+  skirt-person-side:
+    type: enrich
+    source: :solid
+    with: {i: 11.0, v: 1560.0}
+  skirt-camera-side:
+    type: enrich
+    source: :solid
+    with: {i: 12.0, v: 44585.0}
+  skirt-back-a:
+    type: enrich
+    source: :solid
+    with: {i: 13.0, v: 39679.0}
+  skirt-back-b:
+    type: enrich
+    source: :solid
+    with: {i: 14.0, v: 45033.0}
+  art-panel:
+    type: enrich
+    source: :solid
+    with: {i: 15.0, v: 41525.0}
+  upright-a:
+    type: enrich
+    source: :solid
+    with: {i: 16.0, v: 75995.0}
+  upright-b:
+    type: enrich
+    source: :solid
+    with: {i: 17.0, v: 62200.0}
+  top-rail:
+    type: enrich
+    source: :solid
+    with: {i: 18.0, v: 29101.0}
+  light-arm-a:
+    type: enrich
+    source: :solid
+    with: {i: 19.0, v: 85231.0}
+  light-arm-b:
+    type: enrich
+    source: :solid
+    with: {i: 20.0, v: 23393.0}
+  light-front:
+    type: enrich
+    source: :solid
+    with: {i: 21.0, v: 85266.0}
+  light-back:
+    type: enrich
+    source: :solid
+    with: {i: 22.0, v: 30414.0}
+  ruin-wall-tall:
+    type: enrich
+    source: :solid
+    with: {i: 23.0, v: 72248.0}
+  ruin-wall-low:
+    type: enrich
+    source: :solid
+    with: {i: 24.0, v: 74863.0}
+  pillar-foot:
+    type: enrich
+    source: :solid
+    with: {i: 25.0, v: 23181.0}
+  pillar:
+    type: enrich
+    source: :solid
+    with: {i: 26.0, v: 24535.0}
+  pillar-head:
+    type: enrich
+    source: :solid
+    with: {i: 27.0, v: 24757.0}
+  broken-pillar-foot:
+    type: enrich
+    source: :solid
+    with: {i: 28.0, v: 65605.0}
+  broken-pillar:
+    type: enrich
+    source: :solid
+    with: {i: 29.0, v: 89734.0}
+  rubble-a:
+    type: enrich
+    source: :solid
+    with: {i: 30.0, v: 57424.0}
+  rubble-b:
+    type: enrich
+    source: :solid
+    with: {i: 31.0, v: 54001.0}
+  rubble-c:
+    type: enrich
+    source: :solid
+    with: {i: 32.0, v: 69973.0}
+  rubble-d:
+    type: enrich
+    source: :solid
+    with: {i: 33.0, v: 31492.0}
+  arm-bracket:
+    type: enrich
+    source: :solid
+    with: {i: 34.0, v: 85613.0}
+  arm-gearbox:
+    type: enrich
+    source: :solid
+    with: {i: 35.0, v: 81483.0}
+  arm-motor:
+    type: enrich
+    source: :solid
+    with: {i: 36.0, v: 45776.0}
+  arm-hub:
+    type: enrich
+    source: :solid
+    with: {i: 37.0, v: 59073.0}
+  arm-beam:
+    type: enrich
+    source: :solid
+    with: {i: 38.0, v: 5340.0}
+  slide-clamp:
+    type: enrich
+    source: :solid
+    with: {i: 39.0, v: 36114.0}
+  cross-bar:
+    type: enrich
+    source: :solid
+    with: {i: 40.0, v: 58597.0}
+  camera:
+    type: enrich
+    source: :solid
+    with: {i: 41.0, v: 44654.0}
+assemblies:
+  base:
+    type: assy
+  arm:
+    type: assy
+  slide:
+    type: assy

@@ -1,0 +1,42 @@
+"""The photo turntable, every part. Inches: x along the counter (camera at -x, backstop at +x), y to the wall, z up from the counter; 0,0 is the middle of the tray."""
+i = 0.0                                        # which part
+v = 0.0                                        # changes with the sizes, so an old shape is never reused
+TOP = 3.55; PZ = TOP + .8                      # tray surface; pivot = middle height of a model
+S = 26.0                                       # camera distance for twenty models (slides in to 12 for five)
+W = 11.5                                       # half of the 23 in counter depth
+P = [ # group, name, colour, shape...
+ ('base','base board','#8a6f4d','box',-9,-W,0,23.6,2*W,.5),
+ ('base','bearing post','#9aa3ad','cyl',0,0,.5,1.9,1.55), ('base','big pulley','#333333','cyl',0,0,2.05,3,.4), ('base','hub','#9aa3ad','cyl',0,0,2.45,1.3,.4),
+ ('base','platter','#5b6a7a','cyl',0,0,2.85,5.5,.35), ('base','tray','#4a4f55','cyl',0,0,3.2,7,.35),
+ ('base','tray motor','#222222','box',-5.43,2.67,.5,1.66,1.66,1.55), ('base','tray motor pulley','#9aa3ad','cyl',-4.6,3.5,2.05,.32,.4),
+ ('base','control box','#2f5d8a','box',-8.4,-8,.5,3,4.5,1.7),
+ ('base','deck front left','#6b5f4e','ring',-8.5,-9,2.5,10.5,17.1,.25), ('base','deck back','#6b5f4e','box',2,-W,2.5,11.2,2*W,.25),
+ ('base','skirt person side','#8a6f4d','box',-8.5,-9,.5,10.5,.5,2), ('base','skirt camera side','#8a6f4d','box',-9,-9,.5,.5,17.1,2.25), ('base','skirt back a','#8a6f4d','box',2.5,-W,.5,10.7,.5,2), ('base','skirt back b','#8a6f4d','box',2.5,W-.5,.5,10.7,.5,2),
+ ('base','art panel','art','box',13.2,-W,.5,.25,2*W,24), ('base','upright a','#9aa3ad','box',13.45,-W,.5,.8,.8,24), ('base','upright b','#9aa3ad','box',13.45,W-.8,.5,.8,.8,24), ('base','top rail','#9aa3ad','box',13.45,-W+.8,23.7,.8,2*W-1.6,.8),
+ ('base','light arm a','#9aa3ad','box',-4,-6.4,24.5,18.25,.8,.8), ('base','light arm b','#9aa3ad','box',-4,W-.8,24.5,18.25,.8,.8), ('base','light front','#fff3b0','box',-4,-6.4,23.9,1.2,17.9,.6), ('base','light back','#fff3b0','box',5,-6.4,23.9,1.2,17.9,.6),
+ ('base','ruin wall tall','#8d8f94','arch',11.6,-10.5,2.75,.9,8.6,12.5,2), ('base','ruin wall low','#7f8288','arch',11.6,2.2,2.75,.9,8.2,8.2,2),
+ ('base','pillar foot','#a3a5aa','box',9,-9.6,2.75,1.8,1.8,.6), ('base','pillar','#a3a5aa','cyl',9.9,-8.7,3.35,.65,8.4), ('base','pillar head','#a3a5aa','box',9.05,-9.55,11.75,1.7,1.7,.5),
+ ('base','broken pillar foot','#a3a5aa','box',8.9,7.6,2.75,1.8,1.8,.6), ('base','broken pillar','#a3a5aa','cyl',9.8,8.5,3.35,.65,2.6),
+ ('base','rubble a','#77797e','box',9.6,-4,2.75,1.3,1.6,.7), ('base','rubble b','#8d8f94','box',9.3,1.2,2.75,1,1.2,.5), ('base','rubble c','#77797e','box',10,4.4,2.75,1.2,1,.9), ('base','rubble d','#8d8f94','box',9.7,-6.6,2.75,.8,1.2,.4),
+ ('base','arm bracket','#9aa3ad','box',1.3,9.5,.5,.5,2,4.85), ('base','arm gearbox','#444a52','box',-1,9.5,PZ-1,2.3,2,2), ('base','arm motor','#222222','box',-1.2,9.26,PZ-3.4,2.24,2.24,2.2),
+ ('arm','arm hub','#f0a020','cylY',0,PZ,9.1,1,.4), ('arm','arm beam','#f2b84b','box',-S-2.9,8.3,PZ-.8,S+3.9,.8,1.6),
+ ('slide','slide clamp','#d9822b','box',-S-2.8,7.9,PZ-.9,2,.4,1.8), ('slide','cross bar','#f2b84b','box',-S-2.2,-.8,PZ-.4,.8,8.7,.8), ('slide','camera','#1c1c1c','box',-S-1.4,-1.85,PZ-.6,1.4,3.7,1.2),
+]
+def build(p):
+    from build123d import Box, Cylinder, Pos, Rot
+    k, a = p[3], [v*25.4 for v in p[4:]]            # inches to millimetres
+    b = lambda x,y,z,w,d,h: Pos(x+w/2, y+d/2, z+h/2) * Box(w, d, h)
+    if k == 'box': r = b(*a)
+    elif k == 'cyl': r = Pos(a[0], a[1], a[2]+a[4]/2) * Cylinder(a[3], a[4])
+    elif k == 'cylY': r = Pos(a[0], a[2]+a[4]/2, a[1]) * Rot(90, 0, 0) * Cylinder(a[3], a[4])
+    elif k == 'ring': r = b(*a) - Pos(0, 0, a[2]) * Cylinder(1.6*25.4, 50)
+    else:                                      # ruined wall with pointed windows and a broken top
+        x,y,z,w,d,h = a[:6]; n = p[10]; r = b(x,y,z,w,d,h)
+        for j in range(n):
+            c = y + d*(j+.5)/n; q = d/n*.27
+            r -= b(x-25, c-q, z+h*.2, w+50, 2*q, h*.32)
+            r -= Pos(0, 0, 0) * (Pos(x+w/2, c-q*.45, z+h*.52) * Rot(0, 90, 0) * Cylinder(q*1.45, w+50) & Pos(x+w/2, c+q*.45, z+h*.52) * Rot(0, 90, 0) * Cylinder(q*1.45, w+50))
+        for u,v,t in ((0,.18,.16),(.18,.14,.05),(.55,.12,.1),(.67,.15,.26),(.82,.18,.4)): r -= b(x-25, y+d*u-.02, z+h*(1-t), w+50, d*v+.04, h)
+    return r
+if 'show_object' in globals():
+    result = build(P[int(round(i))]); show_object(result)

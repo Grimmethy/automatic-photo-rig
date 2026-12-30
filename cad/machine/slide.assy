@@ -1,0 +1,10 @@
+links:
+  - part: :slide-clamp
+    name: slide-clamp
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :cross-bar
+    name: cross-bar
+    location: [[0, 0, 0], [0, 0, 1], 0]
+  - part: :camera
+    name: camera
+    location: [[0, 0, 0], [0, 0, 1], 0]

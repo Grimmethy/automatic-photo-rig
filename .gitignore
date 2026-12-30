@@ -6,3 +6,5 @@ cad/figures/*.bin
 cad/figures/*.json
 !cad/figures/formations.json
 __pycache__/
+cad/machine/*.bin
+cad/machine/*.json
