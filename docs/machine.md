@@ -51,7 +51,7 @@ Not done: bearings and screws, tray pins, cables, end switches, weights, arm gea
 
 [The rig moving, lit by its own ring](bent-arm-lit.mp4) (drawn by `cad/showcase_lit.py`). A flat glossy face that points straight at the camera flares white for a moment; it covered at most 0.3% of the camera's view, in 3 of 150 frames over 0.2%.
 
-`cad/light.py` draws what the camera sees with the ring as the main light: 24 small lights round the ring, each with its own shadows, shine on glossy paint, and a little even light. It needs only numpy. Odd-numbered models are glossy, even ones matte.
+`cad/light.py` draws what the camera sees with the ring as the main light: 24 small lights round the ring, each with its own shadows, shine on glossy paint, and a little even light. The drawing itself is done by `ring_light` in [cadforge](https://github.com/Grimmethy/cadforge) (numpy only); clone it beside this repo. Odd-numbered models are glossy, even ones matte.
 
 It was checked against Blender (`cad/blend_light.py`), same scene and same camera:
 
