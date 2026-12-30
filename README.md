@@ -4,7 +4,17 @@ An open-source machine that photographs painted miniatures from all sides. You s
 
 Status: **design.** Nothing is built or bought yet. The movement is worked out and tested in the 3D model; holes, screws and wiring are not designed yet.
 
-![The rig](docs/rig.png)
+![The current design, lit by its own ring light](docs/photo-machine.png)
+
+[Watch it move](docs/bent-arm-lit.mp4): the tray turns, the arm swings and slides, and the cutout shows what the camera sees.
+
+In a small work room, tucked into the corner of a counter under a shelf:
+
+![The machine in the corner of a work room](docs/room-corner.png)
+
+![The whole room](docs/room.png)
+
+All pictures are drawn from the 3D model with [cadforge](https://github.com/Grimmethy/cadforge).
 
 This is the master repo: requirements, decisions, the options list, the bill of materials, the 3D model and a page for each piece. Shared tools live in the repos named in `repos.yaml`.
 
