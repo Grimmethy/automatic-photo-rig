@@ -13,7 +13,7 @@ def on(u, n, t=T0): return t[0]+u*UX-n*UZ, t[1]+u*UZ+n*UX      # u up the rail, 
 def lean(u0, u1, n0, n1, y, d): return ('lean', *on((u0+u1)/2, (n0+n1)/2), u1-u0, n1-n0, y, d)
 LOW = -(T0[1]-1.32-.8*UX)/UZ                  # where the rail meets its foot
 BX, BZ = on(LOW+11, 0); FX = on(LOW, 0)[0]-1.6   # brace top; back end of the machine
-PLANS = {'rail': ('base','tracks','rail','car','head'), 'bend': ('base','swing','bend')}   # ('base','swing','lights','arm','slide') was the first one
+PLANS = {'rail': ('base','tracks','rail','car','head'), 'bend': ('base','swing','bend','reach')}   # ('base','swing','lights','arm','slide') was the first one
 PLAN = PLANS[os.environ.get('RIG_PLAN', 'bend')]
 UP = 2.5; CY, CZ = 5.25, PZ+UP-5.25             # bent arm: ring centre above the lens; middle of the ring's control box, at its lower corner
 P = [ # group, name, colour, shape...
@@ -37,8 +37,10 @@ P = [ # group, name, colour, shape...
  ('rail','rail foot','#8a6f4d','box',FX,5.5,.9,8,5,.4), ('rail','lift rail','#9aa3ad',*lean(LOW,TRAVEL+1.4,-.8,.8,7,.8)), ('rail','rail brace','#9aa3ad','stay',BX,BZ,FX+7.2,1.75,.8,7,.8), ('rail','lift motor','#222222',*lean(LOW+1.2,LOW+3,-.83,.83,7.9,1.66)),
  ('car','carriage','#d9822b',*lean(-1.6,1.2,-1.1,1.1,6.4,.5)), ('car','tilt motor','#222222',*lean(-.75,.75,-.75,.75,4.9,1.5)),
  ('head','ring light','#fff6d0','ringX',-S-.9,0,PZ,.9,RING/2,RING/2-1.3), ('head','cam','#1c1c1c','box',-S-1.4,-1.95,PZ-1.1,1.4,3.9,2.2), ('head','ring control box','#1f2430','box',-S-1.2,-8.9,PZ-1.6,1.2,2.85,3.2), ('head','ring screw plate','#f2b84b','box',-S-1.9,-9.2,PZ-.6,1.9,.3,1.2), ('head','ring arm','#f2b84b','box',-S-1.9,-8.9,PZ-.4,.5,8.9,.8), ('head','tilt arm','#f2b84b','box',-S-3,1.2,PZ-.4,.8,3.7,.8), ('head','tilt block','#f2b84b','box',-S-3.1,-1.2,PZ-.5,1.7,2.4,1),
- ('bend','bent arm hub','#f0a020','cylY',0,PZ,9.1,1,.4), ('bend','bent arm beam','#f2b84b','box',-S-2.4,8.3,PZ-.8,S+3.4,.8,1.6), ('bend','bent arm corner','#f2b84b','box',-S-2.4,8.3,PZ-1.5,1.15,.8,.7), ('bend','bent arm camera bar','#f2b84b','box',-S-2.4,-.6,PZ-1.5,1.15,8.9,.4),
- ('bend','low camera','#1c1c1c','box',-S-2.2,-1.95,PZ-1.1,2.2,3.9,2.2), ('bend','turned ring light','#fff6d0','ringX',-S-.9,0,PZ+UP,.9,RING/2,RING/2-1.3), ('bend','turned ring control box','#1f2430','box45',-S-1.2,CY,CZ,1.2,2.85,3.2,0), ('bend','ring lug','#f2b84b','box45',-S-1.1,CY,CZ,1,.3,5.2,1.58),
+ ('bend','bent arm hub','#f0a020','cylY',0,PZ,9,1,.5), ('bend','inner bar','#c98a2b','box',-15,8.75,PZ-.75,16,.25,1.5),   # two bolt holes, 4 in apart
+ ('reach','outer bar','#f2b84b','slot',-S-2.4,8.5,PZ-.75,16.4,.25,1.5,0,.8,15.9), ('reach','bent arm corner','#f2b84b','box',-S-2.4,8.25,PZ-1.5,1.15,.25,1.5), ('reach','camera bar','#f2b84b','slot',-S-2.4,-2,PZ-1.5,1.15,10.25,.4,1,.5,3.5),
+ ('bend','bolt a','#d0d4da','cylY',-14,PZ,8,.125,1.2), ('bend','bolt b','#d0d4da','cylY',-10,PZ,8,.125,1.2), ('bend','wingnut a','#d8dce2','cylY',-14,PZ,8.1,.5,.35), ('bend','wingnut b','#d8dce2','cylY',-10,PZ,8.1,.5,.35),
+ ('reach','low camera','#1c1c1c','box',-S-2.2,-1.95,PZ-1.1,2.2,3.9,2.2), ('reach','turned ring light','#fff6d0','ringX',-S-.9,0,PZ+UP,.9,RING/2,RING/2-1.3), ('reach','turned ring control box','#1f2430','box45',-S-1.2,CY,CZ,1.2,2.85,3.2,0), ('reach','ring lug','#f2b84b','box45',-S-1.1,CY,CZ,1,.3,5.2,1.58),
 ]
 def build(p):
     from build123d import Box, Cylinder, Pos, Rot
@@ -48,6 +50,8 @@ def build(p):
     elif k == 'cyl': r = Pos(a[0], a[1], a[2]+a[4]/2) * Cylinder(a[3], a[4])
     elif k == 'cylY': r = Pos(a[0], a[2]+a[4]/2, a[1]) * Rot(90, 0, 0) * Cylinder(a[3], a[4])
     elif k == 'ringX': r = Pos(a[0]+a[3]/2, a[1], a[2]) * Rot(0, 90, 0) * (Cylinder(a[4], a[3]) - Cylinder(a[5], a[3]*2))
+    elif k == 'slot':                          # flat bar with a groove for a 1/4 in bolt; a[6] 0 along x (bolt across), 1 along y (bolt up); from a[7] to a[8]
+        u, v = a[7], a[8]-a[7]; r = b(*a[:6]) - (b(a[0]+u, a[1]-25, a[2]+a[5]/2-3.5, v, 100, 7) if p[10] == 0 else b(a[0]+a[3]/2-3.5, a[1]+u, a[2]-25, 7, v, 100))
     elif k == 'box45':                         # turned 45 degrees about x: a[4] outward from the ring, a[5] along it; a[6] > 0 sits outside the control box
         o = a[4]/2 + a[6] - .15*25.4 if a[6] else 0; s = 1.7*25.4 if a[6] else 0; q = math.sqrt(.5)
         r = Pos(a[0]+a[3]/2, a[1]+(o+s)*q, a[2]+(s-o)*q) * Rot(45, 0, 0) * Box(a[3], a[5], a[4])

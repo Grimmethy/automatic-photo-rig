@@ -2,24 +2,18 @@ links:
   - part: :bent-arm-hub
     name: bent-arm-hub
     location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :bent-arm-beam
-    name: bent-arm-beam
+  - part: :inner-bar
+    name: inner-bar
     location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :bent-arm-corner
-    name: bent-arm-corner
+  - part: :bolt-a
+    name: bolt-a
     location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :bent-arm-camera-bar
-    name: bent-arm-camera-bar
+  - part: :bolt-b
+    name: bolt-b
     location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :low-camera
-    name: low-camera
+  - part: :wingnut-a
+    name: wingnut-a
     location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :turned-ring-light
-    name: turned-ring-light
-    location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :turned-ring-control-box
-    name: turned-ring-control-box
-    location: [[0, 0, 0], [0, 0, 1], 0]
-  - part: :ring-lug
-    name: ring-lug
+  - part: :wingnut-b
+    name: wingnut-b
     location: [[0, 0, 0], [0, 0, 1], 0]

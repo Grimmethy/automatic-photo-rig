@@ -21,7 +21,7 @@ def load(g):                                   # CAD faces of a group, each give
     return {n:np.concatenate(v) for n,v in out.items()},stray,bad
 def lift(q,e,s): q=q.copy(); c,n=math.cos(e),math.sin(e); x,z=q[:,0],q[:,2]-m.PZ; return np.c_[x*c+z*n,q[:,1],-x*n+z*c+m.PZ]
 def pose(g,q,t,dx=0):                          # t 0 low to 1 high; dx: foot pushed towards the table
-    if m.PLAN==m.PLANS['bend']: e=math.radians(5+t*40); return (lift(q,e,m.S) if g=='bend' else q),e,m.S      # t 2.125 is straight up
+    if m.PLAN==m.PLANS['bend']: e=math.radians(5+t*40); return (lift(q+[dx if g=='reach' else 0,0,0],e,m.S) if g in('bend','reach') else q),e,m.S-dx      # t 2.125 is straight up
     x,z=m.T0[0]+dx+t*m.TRAVEL*m.UX,m.T0[1]+t*m.TRAVEL*m.UZ; e=math.atan2(z-m.PZ,-x); d=math.hypot(x,z-m.PZ)-m.BACK
     if g=='head': q=lift(q+[m.S-d,0,0],e,d)
     if g=='car': q=q+[t*m.TRAVEL*m.UX+dx,0,t*m.TRAVEL*m.UZ]
@@ -37,11 +37,11 @@ def split(t,c,L=1.5):                          # cut big triangles, so each piec
     while len(t):
         e=np.linalg.norm(t-np.roll(t,-1,1),axis=2); k=e.argmax(1); big=e.max(1)>L; done.append(t[~big]); dc.append(c[~big]); t,k,c=t[big],k[big],c[big]; r=np.arange(len(t)); A,B,C=t[r,k],t[r,(k+1)%3],t[r,(k+2)%3]; M=(A+B)/2; t=np.concatenate([np.stack([A,M,C],1),np.stack([M,B,C],1)]); c=np.concatenate([c,c])
     return np.concatenate(done),np.concatenate(dc)
-def scene(t,unit='u20-two-rings-wide',turn=20):
+def scene(t,unit='u20-two-rings-wide',turn=20,dx=0):
     Ts=[];Cs=[]
     for g in m.PLAN:
         for k,q in load(g)[0].items():
-            c=m.P[k][2]; col=(-1,-1,-1) if c=='art' else [int(c[j:j+2],16) for j in(1,3,5)]; q,cc=split(q,np.tile(np.array(col,float),(len(q),1))); Ts.append(pose(g,q.reshape(-1,3),t)[0].reshape(-1,3,3)); Cs.append(cc)
+            c=m.P[k][2]; col=(-1,-1,-1) if c=='art' else [int(c[j:j+2],16) for j in(1,3,5)]; q,cc=split(q,np.tile(np.array(col,float),(len(q),1))); Ts.append(pose(g,q.reshape(-1,3),t,dx)[0].reshape(-1,3,3)); Cs.append(cc)
     if unit:
         K=T.kinds(); R0=T.rot(turn)
         for j,(k,o,R) in enumerate(T.setup(unit)): t=((K[k]@R.T+o)@R0.T)/25.4+[0,0,m.TOP]; Ts.append(t); Cs.append(np.tile(PAL[j%7],(len(t),1)))
@@ -69,9 +69,9 @@ if __name__=='__main__':
         for g,(p,st,bad) in G.items(): print(g,len(p),'parts from CAD, stray faces',st,'wrong',bad)
         B=[(p[1],bbox(p)) for p in m.P if p[0] in('base','swing')]; print('overlapping boxes',[(x[0],y[0]) for i,x in enumerate(B) for y in B[:i] if (np.minimum(x[1][3:],y[1][3:])-np.maximum(x[1][:3],y[1][:3])>1e-3).all() and {x[0],y[0]}!={'deck front left','hub'}])
         still={m.P[k][1]:vox(T.cloud(t,40000,rng)[0]) for g in('base','swing') for k,t in G[g][0].items()}; K=T.kinds(); u=np.concatenate([((K[k]@R.T+o)/25.4+[0,0,m.TOP]).reshape(-1,3) for k,o,R in T.setup('u20-two-rings-wide')]); r=np.hypot(u[:,0],u[:,1]).max(); print('models reach %.1f in from the middle'%r)
-        C={m.P[k][1]:T.cloud(t,40000,rng)[0] for k,t in G['bend'][0].items()}; bad={}
+        C={(g,m.P[k][1]):T.cloud(t,40000,rng)[0] for g in('bend','reach') for k,t in G[g][0].items()}; bad={}; s=float(sys.argv[2]) if len(sys.argv)>2 else m.S; print(f'camera at {s} in')
         for el in range(5,91,5):
-            t=(el-5)/40; Q={n:pose('bend',q,t)[0] for n,q in C.items()}; A=np.concatenate(list(Q.values())); near=np.hypot(A[:,0],A[:,1])[A[:,2]<m.TOP+3.5]
+            t=(el-5)/40; Q={n:pose(g,q,t,m.S-s)[0] for (g,n),q in C.items()}; A=np.concatenate(list(Q.values())); near=np.hypot(A[:,0],A[:,1])[A[:,2]<m.TOP+3.5]
             for n,q in Q.items():
                 v=vox(q)
                 for k,w in still.items():
@@ -95,4 +95,4 @@ if __name__=='__main__':
         print('touches',bad); print('length %.1f in, still parts up to %.1f in high'%(max(bbox(p)[3] for p in m.P if p[0]=='base')-m.FX,max(bbox(p)[5] for p in m.P if p[0] in('base','rail'))))
     if a=='eye': t=float(sys.argv[3]); _,e,d=pose('head',np.zeros((1,3)),t); im,h=shot(*scene(t),camera(math.degrees(e),d-.05),np.array([0,0,m.PZ]),20.6,960,926,sys.argv[2]); print('%.0f deg, empty picture %.1f%%'%(math.degrees(e),100*h))
     if a=='pic': shot(*scene(.6),np.array([-44.,-52,40]),np.array([-4.5,0,9.5]),21,1300,1000,sys.argv[2])
-    if a=='view': shot(*scene(float(sys.argv[3])),np.array([-44.,-52,40]),np.array([-3.5,0,9.5]),20,int(sys.argv[4]),int(sys.argv[5]),sys.argv[2])
+    if a=='view': shot(*scene(float(sys.argv[3]),*([sys.argv[7],20,m.S-float(sys.argv[6])] if len(sys.argv)>6 else [])),np.array([-44.,-52,40]),np.array([-3.5,0,9.5]),20,int(sys.argv[4]),int(sys.argv[5]),sys.argv[2])

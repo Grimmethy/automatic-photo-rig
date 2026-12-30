@@ -10,267 +10,287 @@ parts:
   base-board:
     type: enrich
     source: :solid
-    with: {i: 0.0, v: 67586.0}
+    with: {i: 0.0, v: 8122.0}
   bearing-post:
     type: enrich
     source: :solid
-    with: {i: 1.0, v: 55954.0}
+    with: {i: 1.0, v: 21051.0}
   big-pulley:
     type: enrich
     source: :solid
-    with: {i: 2.0, v: 831.0}
+    with: {i: 2.0, v: 99372.0}
   hub:
     type: enrich
     source: :solid
-    with: {i: 3.0, v: 42567.0}
+    with: {i: 3.0, v: 95382.0}
   platter:
     type: enrich
     source: :solid
-    with: {i: 4.0, v: 71866.0}
+    with: {i: 4.0, v: 19530.0}
   tray:
     type: enrich
     source: :solid
-    with: {i: 5.0, v: 67226.0}
+    with: {i: 5.0, v: 53423.0}
   tray-motor:
     type: enrich
     source: :solid
-    with: {i: 6.0, v: 39063.0}
+    with: {i: 6.0, v: 49168.0}
   tray-motor-pulley:
     type: enrich
     source: :solid
-    with: {i: 7.0, v: 494.0}
+    with: {i: 7.0, v: 18037.0}
   control-box:
     type: enrich
     source: :solid
-    with: {i: 8.0, v: 90101.0}
+    with: {i: 8.0, v: 68194.0}
   deck-front-left:
     type: enrich
     source: :solid
-    with: {i: 9.0, v: 3488.0}
+    with: {i: 9.0, v: 52639.0}
   deck-back:
     type: enrich
     source: :solid
-    with: {i: 10.0, v: 41648.0}
+    with: {i: 10.0, v: 48362.0}
   skirt-person-side:
     type: enrich
     source: :solid
-    with: {i: 11.0, v: 50317.0}
+    with: {i: 11.0, v: 39243.0}
   skirt-camera-side:
     type: enrich
     source: :solid
-    with: {i: 12.0, v: 35127.0}
+    with: {i: 12.0, v: 952.0}
   skirt-back-a:
     type: enrich
     source: :solid
-    with: {i: 13.0, v: 90479.0}
+    with: {i: 13.0, v: 73400.0}
   skirt-back-b:
     type: enrich
     source: :solid
-    with: {i: 14.0, v: 88119.0}
+    with: {i: 14.0, v: 63891.0}
   art-panel:
     type: enrich
     source: :solid
-    with: {i: 15.0, v: 34825.0}
+    with: {i: 15.0, v: 81225.0}
   upright-a:
     type: enrich
     source: :solid
-    with: {i: 16.0, v: 52568.0}
+    with: {i: 16.0, v: 55878.0}
   upright-b:
     type: enrich
     source: :solid
-    with: {i: 17.0, v: 68615.0}
+    with: {i: 17.0, v: 57750.0}
   top-rail:
     type: enrich
     source: :solid
-    with: {i: 18.0, v: 29.0}
+    with: {i: 18.0, v: 59784.0}
   light-arm-a:
     type: enrich
     source: :solid
-    with: {i: 19.0, v: 80920.0}
+    with: {i: 19.0, v: 13758.0}
   light-arm-b:
     type: enrich
     source: :solid
-    with: {i: 20.0, v: 86839.0}
+    with: {i: 20.0, v: 97756.0}
   light-front:
     type: enrich
     source: :solid
-    with: {i: 21.0, v: 71326.0}
+    with: {i: 21.0, v: 28889.0}
   light-back:
     type: enrich
     source: :solid
-    with: {i: 22.0, v: 78459.0}
+    with: {i: 22.0, v: 24309.0}
   ruin-wall-tall:
     type: enrich
     source: :solid
-    with: {i: 23.0, v: 31131.0}
+    with: {i: 23.0, v: 88689.0}
   ruin-wall-low:
     type: enrich
     source: :solid
-    with: {i: 24.0, v: 74638.0}
+    with: {i: 24.0, v: 46426.0}
   pillar-foot:
     type: enrich
     source: :solid
-    with: {i: 25.0, v: 55200.0}
+    with: {i: 25.0, v: 14957.0}
   pillar:
     type: enrich
     source: :solid
-    with: {i: 26.0, v: 6270.0}
+    with: {i: 26.0, v: 52386.0}
   pillar-head:
     type: enrich
     source: :solid
-    with: {i: 27.0, v: 60818.0}
+    with: {i: 27.0, v: 2770.0}
   broken-pillar-foot:
     type: enrich
     source: :solid
-    with: {i: 28.0, v: 71810.0}
+    with: {i: 28.0, v: 9605.0}
   broken-pillar:
     type: enrich
     source: :solid
-    with: {i: 29.0, v: 69838.0}
+    with: {i: 29.0, v: 11881.0}
   rubble-a:
     type: enrich
     source: :solid
-    with: {i: 30.0, v: 59006.0}
+    with: {i: 30.0, v: 73853.0}
   rubble-b:
     type: enrich
     source: :solid
-    with: {i: 31.0, v: 49311.0}
+    with: {i: 31.0, v: 89773.0}
   rubble-c:
     type: enrich
     source: :solid
-    with: {i: 32.0, v: 67259.0}
+    with: {i: 32.0, v: 52604.0}
   rubble-d:
     type: enrich
     source: :solid
-    with: {i: 33.0, v: 68519.0}
+    with: {i: 33.0, v: 90634.0}
   arm-bracket:
     type: enrich
     source: :solid
-    with: {i: 34.0, v: 56785.0}
+    with: {i: 34.0, v: 87066.0}
   arm-gearbox:
     type: enrich
     source: :solid
-    with: {i: 35.0, v: 91839.0}
+    with: {i: 35.0, v: 87519.0}
   arm-motor:
     type: enrich
     source: :solid
-    with: {i: 36.0, v: 13543.0}
+    with: {i: 36.0, v: 67026.0}
   arm-hub:
     type: enrich
     source: :solid
-    with: {i: 37.0, v: 4233.0}
+    with: {i: 37.0, v: 58795.0}
   arm-beam:
     type: enrich
     source: :solid
-    with: {i: 38.0, v: 74853.0}
+    with: {i: 38.0, v: 31225.0}
   slide-clamp:
     type: enrich
     source: :solid
-    with: {i: 39.0, v: 68839.0}
+    with: {i: 39.0, v: 79144.0}
   cross-bar:
     type: enrich
     source: :solid
-    with: {i: 40.0, v: 88758.0}
+    with: {i: 40.0, v: 86760.0}
   camera:
     type: enrich
     source: :solid
-    with: {i: 41.0, v: 42550.0}
+    with: {i: 41.0, v: 92164.0}
   base-extension:
     type: enrich
     source: :solid
-    with: {i: 42.0, v: 96663.0}
+    with: {i: 42.0, v: 71572.0}
   track-a:
     type: enrich
     source: :solid
-    with: {i: 43.0, v: 33369.0}
+    with: {i: 43.0, v: 32557.0}
   track-b:
     type: enrich
     source: :solid
-    with: {i: 44.0, v: 94204.0}
+    with: {i: 44.0, v: 75669.0}
   rail-foot:
     type: enrich
     source: :solid
-    with: {i: 45.0, v: 96114.0}
+    with: {i: 45.0, v: 91525.0}
   lift-rail:
     type: enrich
     source: :solid
-    with: {i: 46.0, v: 91684.0}
+    with: {i: 46.0, v: 70379.0}
   rail-brace:
     type: enrich
     source: :solid
-    with: {i: 47.0, v: 7077.0}
+    with: {i: 47.0, v: 5917.0}
   lift-motor:
     type: enrich
     source: :solid
-    with: {i: 48.0, v: 36439.0}
+    with: {i: 48.0, v: 32682.0}
   carriage:
     type: enrich
     source: :solid
-    with: {i: 49.0, v: 20221.0}
+    with: {i: 49.0, v: 91964.0}
   tilt-motor:
     type: enrich
     source: :solid
-    with: {i: 50.0, v: 6520.0}
+    with: {i: 50.0, v: 80429.0}
   ring-light:
     type: enrich
     source: :solid
-    with: {i: 51.0, v: 24882.0}
+    with: {i: 51.0, v: 40710.0}
   cam:
     type: enrich
     source: :solid
-    with: {i: 52.0, v: 71218.0}
+    with: {i: 52.0, v: 60558.0}
   ring-control-box:
     type: enrich
     source: :solid
-    with: {i: 53.0, v: 17848.0}
+    with: {i: 53.0, v: 17265.0}
   ring-screw-plate:
     type: enrich
     source: :solid
-    with: {i: 54.0, v: 46358.0}
+    with: {i: 54.0, v: 98531.0}
   ring-arm:
     type: enrich
     source: :solid
-    with: {i: 55.0, v: 81990.0}
+    with: {i: 55.0, v: 20048.0}
   tilt-arm:
     type: enrich
     source: :solid
-    with: {i: 56.0, v: 63591.0}
+    with: {i: 56.0, v: 78953.0}
   tilt-block:
     type: enrich
     source: :solid
-    with: {i: 57.0, v: 26119.0}
+    with: {i: 57.0, v: 5894.0}
   bent-arm-hub:
     type: enrich
     source: :solid
-    with: {i: 58.0, v: 80054.0}
-  bent-arm-beam:
+    with: {i: 58.0, v: 43963.0}
+  inner-bar:
     type: enrich
     source: :solid
-    with: {i: 59.0, v: 41263.0}
+    with: {i: 59.0, v: 99060.0}
+  outer-bar:
+    type: enrich
+    source: :solid
+    with: {i: 60.0, v: 85203.0}
   bent-arm-corner:
     type: enrich
     source: :solid
-    with: {i: 60.0, v: 71551.0}
-  bent-arm-camera-bar:
+    with: {i: 61.0, v: 8732.0}
+  camera-bar:
     type: enrich
     source: :solid
-    with: {i: 61.0, v: 56878.0}
+    with: {i: 62.0, v: 56131.0}
+  bolt-a:
+    type: enrich
+    source: :solid
+    with: {i: 63.0, v: 54598.0}
+  bolt-b:
+    type: enrich
+    source: :solid
+    with: {i: 64.0, v: 59049.0}
+  wingnut-a:
+    type: enrich
+    source: :solid
+    with: {i: 65.0, v: 19599.0}
+  wingnut-b:
+    type: enrich
+    source: :solid
+    with: {i: 66.0, v: 61476.0}
   low-camera:
     type: enrich
     source: :solid
-    with: {i: 62.0, v: 89790.0}
+    with: {i: 67.0, v: 87834.0}
   turned-ring-light:
     type: enrich
     source: :solid
-    with: {i: 63.0, v: 79006.0}
+    with: {i: 68.0, v: 91230.0}
   turned-ring-control-box:
     type: enrich
     source: :solid
-    with: {i: 64.0, v: 25804.0}
+    with: {i: 69.0, v: 25878.0}
   ring-lug:
     type: enrich
     source: :solid
-    with: {i: 65.0, v: 96114.0}
+    with: {i: 70.0, v: 22991.0}
 assemblies:
   base:
     type: assy
@@ -291,4 +311,6 @@ assemblies:
   head:
     type: assy
   bend:
+    type: assy
+  reach:
     type: assy
