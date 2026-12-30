@@ -3,7 +3,7 @@ import math,unittest; import numpy as np, light as L
 def quad(a,b,c,d): return np.array([[a,b,c],[a,c,d]],float)
 def floor(z,h): return quad((-h,-h,z),(h,-h,z),(h,h,z),(-h,h,z))
 EYE,LOOK,UPV=np.array([0,0,19.]),np.array([0,0.001,0.]),np.array([0,1.,0])
-def draw(T,n=24,gl=False,c=.8): return L.shade(T,np.full((len(T),3),c),np.full(len(T),gl),EYE,LOOK,UPV,20.,81,81,n)
+def draw(T,n=24,gl=False,c=.8): N,g=L.faces(T); return L.shade(T,np.full((len(T),3),c),np.full(len(T),gl),N,g,L.lamps(T,N,g,EYE,LOOK,UPV,n),EYE,LOOK,20.,81,81)
 class Light(unittest.TestCase):
     def test_brightness_on_a_flat_floor(self):
         got=(draw(floor(0,30))-draw(floor(0,30),c=.4))[40,40,0];      # the difference of two paints leaves out the sheen, which does not depend on the colour

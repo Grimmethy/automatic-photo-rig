@@ -17,18 +17,20 @@ def fill(T,N,good,eye,look,half,W,H,where=True):                                
         g=dd<z[k]; k,dd,i=k[g],dd[g],i[g]; s=np.argsort(-dd); z[k[s]]=dd[s]; F[k[s]]=ids[i[s]]
     if not where: return z
     y,x=np.divmod(np.arange(H*W),W); zz=np.where(np.isinf(z),0,z)[:,None]; P=eye+zz*(((x+.5-W/2)/f)[:,None]*r+((H/2-y-.5)/f)[:,None]*up-w); return F.reshape(H,W),P.reshape(H,W,3)
-def shade(T,col,gloss,eye,look,upv,half,W,H,n):
-    N,good=faces(T); F,P=fill(T,N,good,eye,look,half,W,H); m=F>=0; p=P[m]; nn=N[F[m]]; alb=lin(col[F[m]]); g=gloss[F[m]]; aim=(look-eye)/np.linalg.norm(look-eye); side=np.cross(aim,upv); c=eye+UP*upv; dA=math.pi*(RO**2-RI**2)/n; E=np.zeros(len(p)); spec=np.zeros(len(p)); vw=eye-p; vw/=np.linalg.norm(vw,axis=1)[:,None]; cv=np.maximum((vw*nn).sum(1),1e-3); al=np.where(g,.22,.85)**2; f0=np.where(g,.04,.024); R=900; f=R/2/math.tan(math.radians(48))
-    for k in range(n):
-        a=2*math.pi*(k+.5)/n; rad=math.sqrt((RI**2+RO**2)/2); s=c+rad*(math.cos(a)*side+math.sin(a)*upv); w,r,up=frame(s,look)
-        def spot(q): v=q-s; d=-(v@w); d1=np.where(d>.1,d,np.inf); return np.floor(v@r/d1*f+R/2).astype(int),np.floor(R/2-v@up/d1*f).astype(int),d
-        Z=fill(T,N,good,s,look,48,R,R,False)        # what this light can see
-        v=s-p; dist=np.linalg.norm(v,axis=1); v/=dist[:,None]; cs=np.maximum((v*nn).sum(1),0); cl=np.maximum(-(v@aim),0); x,y,d=spot(p+nn*.06); ok=(x>=0)&(x<R)&(y>=0)&(y<R)&(d>.1); lit=np.ones(len(p)); lit[ok]=d[ok]<Z[(y*R+x)[ok]]+.1+.1*(1-cs[ok]); e=lit*cs*cl/dist**2*dA; E+=e; h=v+vw; h/=np.linalg.norm(h,axis=1)[:,None]; nh=(nn*h).sum(1); D=al**2/(math.pi*(nh**2*(al**2-1)+1)**2); g1=lambda c:2*c/(c+np.sqrt(al**2+(1-al**2)*c*c)+1e-9); spec+=e*D*g1(cs)*g1(cv)*(f0+(1-f0)*(1-(vw*h).sum(1).clip(0,1))**5)/(4*np.maximum(cs*cv,1e-4))
-    out=alb/math.pi*E[:,None]*LE+alb*SKY
-    out+=spec[:,None]*LE; img=np.zeros((H,W,3)); img[:]=SKY; img[m]=out; return img
+def lamps(T,N,good,lens,look,upv,n,R=900):       # the ring as n small lights round the lens, each with a picture of what it can see
+    aim=(look-lens)/np.linalg.norm(look-lens); side=np.cross(aim,upv); c=lens+UP*upv; rad=math.sqrt((RI**2+RO**2)/2); A=2*math.pi*(np.arange(n)+.5)/n; return aim,math.pi*(RO**2-RI**2)/n,R,[(s,fill(T,N,good,s,look,48,R,R,False),frame(s,look)) for s in(c+rad*(math.cos(a)*side+math.sin(a)*upv) for a in A)]
+def shade(T,col,gloss,N,good,L,eye,look,half,W,H,shine=None,back=1):   # shine: faces that glow by themselves; back: how bright the empty room is
+    F,P=fill(T,N,good,eye,look,half,W,H); m=F>=0; F=F[m]; p=P[m]; nn=N[F]; alb=lin(col[F]); g=gloss[F]; E=np.zeros(len(p)); spec=np.zeros(len(p)); vw=eye-p; vw/=np.linalg.norm(vw,axis=1)[:,None]; cv=np.maximum((vw*nn).sum(1),1e-3); al=np.where(g,.22,.85)**2; f0=np.where(g,.04,.024); aim,dA,R,lights=L; f=R/2/math.tan(math.radians(48))
+    for s,Z,(w,r,up) in lights:
+        v=s-p; dist=np.linalg.norm(v,axis=1); v/=dist[:,None]; cs=(v*nn).sum(1); cl=-(v@aim); on=np.flatnonzero((cs>0)&(cl>0)); v,cs,cl,dist,q,nq,vq,a2,ff,cq=v[on],cs[on],cl[on],dist[on],p[on],nn[on],vw[on],al[on]**2,f0[on],cv[on]
+        u=q+nq*.06-s; d=-(u@w); d1=np.where(d>.1,d,np.inf); x=np.floor(u@r/d1*f+R/2).astype(int); y=np.floor(R/2-u@up/d1*f).astype(int); ok=(x>=0)&(x<R)&(y>=0)&(y<R)&(d>.1); lit=np.ones(len(q)); lit[ok]=d[ok]<Z[(y*R+x)[ok]]+.1+.1*(1-cs[ok])
+        e=lit*cs*cl/dist**2*dA; E[on]+=e; h=v+vq; h/=np.linalg.norm(h,axis=1)[:,None]; nh=(nq*h).sum(1); D=a2/(math.pi*(nh**2*(a2-1)+1)**2); g1=lambda c:2*c/(c+np.sqrt(a2+(1-a2)*c*c)+1e-9); spec[on]+=e*D*g1(cs)*g1(cq)*(ff+(1-ff)*(1-(vq*h).sum(1).clip(0,1))**5)/(4*np.maximum(cs*cq,1e-4))
+    out=alb/math.pi*E[:,None]*LE+alb*SKY+spec[:,None]*LE
+    if shine is not None: out[shine[F]]=LE
+    img=np.zeros((H,W,3)); img[:]=SKY*back; img[m]=out; return img
 if __name__=='__main__':
     from PIL import Image
     data,out,n=sys.argv[1],sys.argv[2],int(sys.argv[3]); D=np.load(data); PZ,S=map(float,D['size'])
     a=math.radians(20); Rz=np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1]]); G=[k for k in('base','swing','unit')]; T=np.concatenate([D[k]@Rz.T if k=='unit' else D[k] for k in G]).astype(float); col=np.concatenate([D[k+'_c'] for k in G]); gl=np.concatenate([D['unit_i']%2==1 if k=='unit' else np.zeros(len(D[k]),bool) for k in G])
     for name in sys.argv[4:]:
-        t0=time.time(); e=math.radians(int(name[1:])); aim=np.array([math.cos(e),0,-math.sin(e)]); look=np.array([0,0,PZ]); im=shade(T,col,gl,look-(S-.02)*aim,look,np.array([math.sin(e),0,math.cos(e)]),20.6,1000,964,n); np.save(f'{out}/{name}.npy',im.astype('f4')); Image.fromarray((srgb(im*1.4)*255).astype('u1')).save(f'{out}/{name}.png'); print(f'MINE {name} {time.time()-t0:.1f} s, {n} lights',flush=True)
+        t0=time.time(); e=math.radians(int(name[1:])); aim=np.array([math.cos(e),0,-math.sin(e)]); look=np.array([0,0,PZ]); lens=look-(S-.02)*aim; N,good=faces(T); im=shade(T,col,gl,N,good,lamps(T,N,good,lens,look,np.array([math.sin(e),0,math.cos(e)]),n),lens,look,20.6,1000,964); np.save(f'{out}/{name}.npy',im.astype('f4')); Image.fromarray((srgb(im*1.4)*255).astype('u1')).save(f'{out}/{name}.png'); print(f'MINE {name} {time.time()-t0:.1f} s, {n} lights',flush=True)
